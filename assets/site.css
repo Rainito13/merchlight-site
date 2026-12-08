@@ -20,7 +20,7 @@ img{max-width:100%;display:block}
 
 /* topo */
 .top{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
-.top img{height:54px;width:auto}
+.top>a:first-child img{height:54px;width:auto}
 .top nav{display:flex;gap:22px;font-weight:700;font-family:var(--display)}
 .top nav a{color:var(--ink);text-decoration:none}
 .top nav a:hover{color:var(--indigo)}
@@ -396,8 +396,8 @@ html,body{overflow-x:clip}
 
 /* topo: menu em cápsula + botão "Add to Shopify" */
 .top .ml-ig{display:none}
-.top>a:first-child,.top img{flex:none}
-.top img{height:58px}
+.top>a:first-child,.top>a:first-child img{flex:none}
+.top>a:first-child img{height:58px}
 .top nav{margin:0 auto 0 14px;gap:0;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:5px;font-size:.9rem;box-shadow:0 6px 18px -10px rgba(20,33,61,.25)}
 .top nav a{padding:7px 7px;border-radius:999px}
 .top nav a:hover{background:var(--paper)}
@@ -405,5 +405,5 @@ html,body{overflow-x:clip}
 .ml-cta{flex:none;display:inline-flex;align-items:center;gap:8px;margin:0 8px 0 10px;padding:10px 15px;font-size:.95rem;white-space:nowrap}
 .ml-cta img{height:18px;width:auto;filter:brightness(0) invert(1)}
 @media (max-width:1100px){.top{flex-wrap:wrap;row-gap:12px}.top nav{order:3;width:100%;margin:0;justify-content:center;overflow-x:auto;scrollbar-width:none}.top nav::-webkit-scrollbar{display:none}.ml-cta{margin-left:auto}}
-@media (max-width:560px){.top{column-gap:6px}.top img{height:34px}.ml-signin-btn{width:38px;height:38px}.top nav{justify-content:flex-start;font-size:.88rem}.ml-cta{padding:7px 11px;font-size:.82rem;gap:5px;margin-right:4px}.ml-cta img{height:14px}}
-@media (max-width:370px){.ml-cta img{display:none}.top img{height:30px}.ml-cta{padding:7px 10px;font-size:.8rem}.ml-signin-btn{width:36px;height:36px}}
+@media (max-width:560px){.top{column-gap:6px}.top>a:first-child img{height:34px}.ml-signin-btn{width:38px;height:38px}.top nav{justify-content:flex-start;font-size:.88rem}.ml-cta{padding:7px 11px;font-size:.82rem;gap:5px;margin-right:4px}.ml-cta img{height:14px}}
+@media (max-width:370px){.ml-cta img{display:none}.top>a:first-child img{height:30px}.ml-cta{padding:7px 10px;font-size:.8rem}.ml-signin-btn{width:36px;height:36px}}
