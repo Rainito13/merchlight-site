@@ -386,11 +386,6 @@ html,body{overflow-x:clip}
 .report .issue{border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin-top:8px}
 .report .rp-prio-head{border-top:0;padding-top:4px}
 
-/* menu com 8 links: mais compacto em ecrãs médios */
-.top nav{gap:18px;margin-left:24px}
-@media (max-width:1180px) and (min-width:561px){.top nav{gap:14px;font-size:.95rem;margin-left:16px}}
-@media (max-width:960px) and (min-width:561px){.top{flex-wrap:wrap;row-gap:10px}.top nav{order:3;width:100%;margin-left:0;overflow-x:auto;scrollbar-width:none}}
-@media (max-width:560px){.top nav{margin-left:0}}
 
 /* botão voltar ao topo */
 .ml-top{position:fixed;right:22px;bottom:22px;z-index:50;width:48px;height:48px;border-radius:50%;border:0;background:var(--night);color:var(--lamp-soft);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 10px 24px -8px rgba(20,33,61,.55);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .2s,transform .2s,visibility .2s,background .2s}
@@ -398,3 +393,17 @@ html,body{overflow-x:clip}
 .ml-top:hover{background:var(--indigo)}
 .ml-top:focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
 @media (max-width:560px){.ml-top{right:14px;bottom:14px;width:44px;height:44px}}
+
+/* topo: menu em cápsula + botão "Add to Shopify" */
+.top .ml-ig{display:none}
+.top>a:first-child,.top img{flex:none}
+.top img{height:58px}
+.top nav{margin:0 auto 0 14px;gap:0;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:5px;font-size:.9rem;box-shadow:0 6px 18px -10px rgba(20,33,61,.25)}
+.top nav a{padding:7px 7px;border-radius:999px}
+.top nav a:hover{background:var(--paper)}
+.top nav a[aria-current="page"]{background:#EEF1FF}
+.ml-cta{flex:none;display:inline-flex;align-items:center;gap:8px;margin:0 8px 0 10px;padding:10px 15px;font-size:.95rem;white-space:nowrap}
+.ml-cta img{height:18px;width:auto;filter:brightness(0) invert(1)}
+@media (max-width:1100px){.top{flex-wrap:wrap;row-gap:12px}.top nav{order:3;width:100%;margin:0;justify-content:center;overflow-x:auto;scrollbar-width:none}.top nav::-webkit-scrollbar{display:none}.ml-cta{margin-left:auto}}
+@media (max-width:560px){.top{column-gap:6px}.top img{height:34px}.ml-signin-btn{width:38px;height:38px}.top nav{justify-content:flex-start;font-size:.88rem}.ml-cta{padding:7px 11px;font-size:.82rem;gap:5px;margin-right:4px}.ml-cta img{height:14px}}
+@media (max-width:370px){.ml-cta img{display:none}.top img{height:30px}.ml-cta{padding:7px 10px;font-size:.8rem}.ml-signin-btn{width:36px;height:36px}}
