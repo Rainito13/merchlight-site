@@ -391,3 +391,10 @@ html,body{overflow-x:clip}
 @media (max-width:1180px) and (min-width:561px){.top nav{gap:14px;font-size:.95rem;margin-left:16px}}
 @media (max-width:960px) and (min-width:561px){.top{flex-wrap:wrap;row-gap:10px}.top nav{order:3;width:100%;margin-left:0;overflow-x:auto;scrollbar-width:none}}
 @media (max-width:560px){.top nav{margin-left:0}}
+
+/* botão voltar ao topo */
+.ml-top{position:fixed;right:22px;bottom:22px;z-index:50;width:48px;height:48px;border-radius:50%;border:0;background:var(--night);color:var(--lamp-soft);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 10px 24px -8px rgba(20,33,61,.55);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .2s,transform .2s,visibility .2s,background .2s}
+.ml-top.show{opacity:1;visibility:visible;transform:none}
+.ml-top:hover{background:var(--indigo)}
+.ml-top:focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
+@media (max-width:560px){.ml-top{right:14px;bottom:14px;width:44px;height:44px}}
