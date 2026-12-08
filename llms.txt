@@ -1,0 +1,44 @@
+# MerchLight: Store Health Check
+
+> MerchLight is a Shopify app that checks a Shopify store, its Google Merchant Center account and its Google Ads and Meta Ads campaigns, finds what stops shoppers from buying, and ranks every issue by sales at risk with step-by-step fixes. It gives the store a health score from 0 to 100. It is read-only: it never changes the store; the merchant makes every change.
+
+MerchLight is listed on the Shopify App Store as "MerchLight: Store Health Check": https://apps.shopify.com/merchlight-store-health-check
+
+## What MerchLight checks
+
+- Stock and orders: sold-out best-sellers, best-sellers missing sizes or colours, live products nobody can buy, paid orders waiting to ship, shipments without tracking.
+- Product pages: empty, short or supplier-copied descriptions, weak or single photos, sale prices that look like mistakes (for example a compare-at price of 0), products missing from the online store, variants without SKU.
+- Speed and trust: phone page speed from Google PageSpeed Insights, apps and scripts slowing the store, unused or duplicate apps, missing returns, shipping, privacy and contact pages, About us, FAQ and size guide.
+- Google Merchant Center: disapproved and limited products with Google's reason, account-level issues such as shipping or country setup, and missing attributes such as age group, gender and color.
+- Google Ads and Meta Ads: active, paused and removed campaigns, spend, conversions, cost per conversion, sales value and ROAS per campaign and per account, next to the store's real Shopify sales.
+- Conversion boosters: product reviews, express checkout (Shop Pay, Apple Pay, Google Pay), recommended products, sticky add to cart on mobile, email sign-up and free shipping messages.
+
+## Who it is for
+
+Shopify store owners, including dropshipping and D2C stores, especially stores that run or plan to run Google Shopping, Performance Max or Meta Ads and want to know what to fix first to sell more.
+
+## Plans
+
+- Free: 2 full store scans, the top high-impact issue with a step-by-step guide, every medium and low-impact issue, a Google Merchant Center summary.
+- Basic ($10.99/month or $109.90/year): automatic scan every Monday plus 3 manual scans a week, every issue unlocked, Google Merchant Center in full, Google Ads and Meta Ads.
+- Pro ($17.99/month or $179.90/year): daily automatic scan, unlimited manual scans, email alerts, CSV export, full scan history.
+- Paid plans have a 7-day free trial and are billed by Shopify. Prices in US dollars.
+
+## Languages
+
+English, Spanish, Portuguese (Portugal and Brazil), French, German and Swedish, following the Shopify admin language.
+
+## Privacy
+
+Read-only access. No customer names, emails, phone numbers or addresses are used.
+
+## Links
+
+- Website: https://merchlight.com/
+- Pricing: https://merchlight.com/pricing/
+- User guide: https://merchlight.com/guide/
+- Demo: https://merchlight.com/demo/
+- Shopify App Store: https://apps.shopify.com/merchlight-store-health-check
+- Instagram: https://www.instagram.com/merchlightapp/
+- Support: support@merchlight.com
+- Partnerships: partners@merchlight.com
