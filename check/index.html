@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Shopify store check — MerchLight</title>
+<meta name="description" content="Paste your Shopify store's address and see, in seconds, the 3 problems most likely costing you sales: product pages, conversion boosters, speed and trust.">
+<link rel="canonical" href="https://merchlight.com/check/">
+<meta property="og:title" content="Free Shopify store check">
+<meta property="og:description" content="See the 3 problems most likely costing your Shopify store sales. Free, no install.">
+<meta property="og:url" content="https://merchlight.com/check/">
+<meta property="og:image" content="https://merchlight.com/assets/icon-512.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/icon-192.png">
+<link rel="stylesheet" href="/assets/site.css?v=20261208b">
+<link rel="stylesheet" href="/assets/signin.css?v=20261208b">
+<style>
+[hidden]{display:none!important}
+.ck-hero{background:var(--night);color:#fff;padding:60px 20px 72px;text-align:center;border-radius:28px;margin-top:8px}
+.ck-wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:20px}
+.ck-eyebrow{color:var(--lamp-soft);font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.ck-hero h1{margin:0;font-family:var(--display);font-weight:900;font-size:clamp(34px,6vw,56px);line-height:1.08;color:#fff}
+.ck-hero p.lead{margin:0;font-size:19px;line-height:1.55;color:#C9D2EC;max-width:600px}
+.ck-form{width:100%;max-width:620px;display:flex;gap:10px;flex-wrap:wrap;background:#fff;padding:8px;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.3)}
+.ck-form input{flex:1 1 280px;min-width:0;border:0;font-size:17px;padding:14px 16px;font-family:var(--body);color:var(--ink);border-radius:12px}
+.ck-form input:focus{outline:3px solid var(--lamp-soft);outline-offset:2px}
+.ck-btn{background:var(--lamp);color:var(--night);border:0;border-radius:12px;padding:14px 26px;font-family:var(--display);font-weight:900;font-size:17px;cursor:pointer;min-height:48px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.ck-btn:hover{background:#F7B23A;color:var(--night)}
+.ck-btn[disabled]{opacity:.6;cursor:wait}
+.ck-trust{display:flex;gap:22px;flex-wrap:wrap;justify-content:center;color:#9FAAD0;font-size:14px}
+.ck-status{color:var(--lamp-soft);font-weight:700;min-height:24px}
+.ck-error{background:#FDECEC;color:#7A1C16;border-radius:12px;padding:12px 16px;font-weight:600;max-width:620px}
+.ck-steps{padding:48px 0 8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.ck-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:10px}
+.ck-card b{font-family:var(--display);font-size:20px}
+.ck-card span{color:var(--muted);line-height:1.5}
+#ck-result{max-width:980px;margin:0 auto;padding:36px 0 24px;display:flex;flex-direction:column;gap:20px}
+.ck-score{background:var(--night);border-radius:22px;padding:30px;display:flex;gap:30px;align-items:center;flex-wrap:wrap}
+.ck-ring{flex:0 0 auto;width:150px;height:150px;border-radius:50%;border:10px solid var(--lamp);display:flex;flex-direction:column;align-items:center;justify-content:center;box-sizing:border-box}
+.ck-ring b{font-family:var(--display);font-weight:900;font-size:52px;color:#fff;line-height:1}
+.ck-ring span{color:#C9D2EC;font-size:14px}
+.ck-score-text{flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:10px;text-align:left}
+.ck-score-text h2{margin:0;font-family:var(--display);font-weight:900;font-size:clamp(26px,4vw,34px);line-height:1.15;color:#fff}
+.ck-score-text p{margin:0;color:#C9D2EC;line-height:1.55}
+.ck-why{align-self:flex-start;background:rgba(255,255,255,.1);color:var(--lamp-soft);border:1px solid rgba(255,217,120,.4);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;cursor:pointer;min-height:40px;font-family:var(--body)}
+.ck-issue{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;gap:18px;align-items:flex-start}
+.ck-tag{flex:0 0 auto;font-weight:800;font-size:13px;padding:6px 12px;border-radius:999px}
+.ck-tag.high{background:#FDECEC;color:#A3261F}.ck-tag.medium{background:#FFF3D6;color:#8A5300}.ck-tag.low{background:#EEF1FA;color:#3D4A70}
+.ck-issue b{font-family:var(--display);font-size:18px;display:block;margin-bottom:6px}
+.ck-issue span.d{color:var(--muted);line-height:1.5}
+.ck-locked{background:#fff;border:1px dashed #B9C3E3;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.ck-chips{display:flex;gap:10px;flex-wrap:wrap}
+.ck-chips span{background:#EEF1FA;color:var(--muted);padding:8px 14px;border-radius:999px;font-size:14px}
+.ck-cta{background:var(--night);border-radius:22px;padding:28px;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.ck-cta div{flex:1 1 380px;min-width:0}
+.ck-cta b{font-family:var(--display);font-size:24px;color:#fff;display:block;margin-bottom:8px}
+.ck-cta span{color:#C9D2EC;line-height:1.5}
+.ck-mail{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.ck-mail label{font-family:var(--display);font-weight:800;font-size:17px;display:block}
+.ck-mail small{color:var(--muted);font-size:14px}
+.ck-mail input{flex:1 1 240px;min-width:0;border:1px solid var(--line);border-radius:12px;padding:13px 14px;font-size:16px;font-family:var(--body)}
+.ck-mail button{background:var(--indigo);color:#fff;border:0;border-radius:12px;padding:13px 22px;font-family:var(--display);font-weight:800;font-size:16px;min-height:48px;cursor:pointer}
+.ck-modal{position:fixed;inset:0;background:rgba(20,33,61,.6);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
+.ck-modal.open{display:flex}
+.ck-dialog{background:#fff;border-radius:22px;max-width:520px;width:100%;padding:28px;display:flex;flex-direction:column;gap:14px;box-shadow:0 24px 60px rgba(0,0,0,.35);max-height:90vh;overflow:auto}
+.ck-dialog h2{margin:0;font-family:var(--display);font-weight:900;font-size:22px}
+.ck-dialog p{margin:0;color:var(--muted);line-height:1.55}
+.ck-list{background:var(--paper);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.ck-row{display:flex;gap:10px;flex-wrap:wrap}
+.ck-row a,.ck-row button{flex:1 1 200px;font-size:16px;text-align:center}
+.ck-sec{background:#fff;color:var(--indigo);border:1px solid var(--line);border-radius:12px;padding:14px 20px;font-family:var(--display);font-weight:800;font-size:16px;min-height:48px;cursor:pointer}
+.ck-consent{position:fixed;left:16px;right:16px;bottom:16px;max-width:640px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 40px rgba(20,33,61,.2);padding:16px 18px;display:none;gap:12px;align-items:center;flex-wrap:wrap;z-index:40;font-size:14px;color:var(--ink)}
+.ck-consent.open{display:flex}
+.ck-consent p{margin:0;flex:1 1 300px;line-height:1.5}
+.ck-consent button{border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;min-height:44px;font-family:var(--body)}
+@media (max-width:600px){.ck-issue{flex-direction:column;gap:10px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a href="/" aria-label="MerchLight home"><img src="/assets/logo.svg" alt="MerchLight"></a>
+    <nav aria-label="Main">
+      <a href="/#checks">What it checks</a>
+      <a href="/#how">How it works</a>
+      <a href="/demo/">See it in action</a>
+      <a href="/check/" aria-current="page">Free check</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="/guide/">Guide</a>
+      <a href="/partners/">Partners</a>
+      <a href="/blog/">Blog</a>
+    </nav>
+    <a class="ml-ig" href="https://www.instagram.com/merchlightapp/" target="_blank" rel="noopener" aria-label="MerchLight on Instagram (@merchlightapp)" title="@merchlightapp on Instagram"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+    <a class="btn btn-primary ml-cta" href="https://apps.shopify.com/merchlight-store-health-check" target="_blank" rel="noopener"><img src="/assets/icons/shopify.svg" alt="" width="18" height="18">Add to Shopify</a>
+    <div class="ml-signin">
+      <button type="button" class="ml-signin-btn" aria-label="Sign in" aria-expanded="false" aria-controls="ml-signin-menu">
+        <svg width="24" height="24" viewBox="-32 -32 64 64" aria-hidden="true"><circle class="glow" cx="0" cy="-1" r="24" fill="#FFD978" opacity=".5"/><path class="fill" d="M0 -15 C9 -15 15 -8 15 0 C15 6 11 9 9 11 C8 12 7.5 13.5 7.5 15 H-7.5 C-7.5 13.5 -8 12 -9 11 C-11 9 -15 6 -15 0 C-15 -8 -9 -15 0 -15 Z"/><rect x="-7" y="17" width="14" height="4" rx="2" fill="#8C92A0"/><rect x="-5" y="22.5" width="10" height="3.5" rx="1.75" fill="#8C92A0"/></svg>
+      </button>
+      <div class="ml-signin-pop" id="ml-signin-menu">
+        <h2>Sign in</h2>
+        <a class="ml-signin-opt" href="https://app.merchlight.com/admin/login">
+          <span class="ml-signin-ic" style="background:#EEF1FF"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3D55E0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 14h4"/></svg></span>
+          <span><b>Team &amp; business partners</b><small>Prospects, calendar and earnings. We email you a sign-in link, no password.</small></span>
+          <span class="ml-signin-go" aria-hidden="true">→</span>
+        </a>
+        <a class="ml-signin-opt" href="https://apps.shopify.com/merchlight-store-health-check" target="_blank" rel="noopener">
+          <span class="ml-signin-ic" style="background:#E3F6EC"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#067647" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></span>
+          <span><b>Store owners</b><small>MerchLight opens inside your Shopify admin, under Apps.</small></span>
+          <span class="ml-signin-go" aria-hidden="true">→</span>
+        </a>
+        <p class="ml-signin-foot">Referral partner? Open the personal link from your welcome email. Lost it? Write to <a href="mailto:partners@merchlight.com">partners@merchlight.com</a>.</p>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="ck-hero" aria-labelledby="ck-title">
+      <div class="ck-wrap">
+        <span class="ck-eyebrow">Free · seconds · no install</span>
+        <h1 id="ck-title">What's stopping your Shopify store from selling?</h1>
+        <p class="lead">Paste your store's address. We check your product pages, conversion boosters, speed and trust pages, and show the 3 problems most likely costing you sales.</p>
+        <form class="ck-form" id="ck-form" novalidate>
+          <label for="ck-url" class="sr-only" style="position:absolute;left:-9999px">Store address</label>
+          <input id="ck-url" name="url" type="text" inputmode="url" autocomplete="url" placeholder="yourstore.com or yourstore.myshopify.com" required>
+          <button class="ck-btn" id="ck-go" type="submit">Check my store</button>
+        </form>
+        <div class="ck-status" id="ck-status" role="status" aria-live="polite"></div>
+        <div class="ck-error" id="ck-error" role="alert" hidden></div>
+        <div class="ck-trust"><span>✓ We only read public pages</span><span>✓ No sign-up to see your score</span><span>✓ Same checks as the MerchLight app</span></div>
+      </div>
+    </section>
+
+    <section id="ck-result" hidden aria-live="polite">
+      <div class="ck-score">
+        <div class="ck-ring"><b id="ck-score">–</b><span>out of 100</span></div>
+        <div class="ck-score-text">
+          <span class="ck-eyebrow" id="ck-domain"></span>
+          <h2 id="ck-headline"></h2>
+          <p>This check reads only your public pages, so it can't go above 70. Your stock, orders, Google Merchant Center and ads need the app, and the full score can be lower.</p>
+          <button type="button" class="ck-why" id="ck-why">Why only 70?</button>
+        </div>
+      </div>
+      <h2 style="margin:8px 0 0;font-family:var(--display);font-weight:900;font-size:24px" id="ck-fix-title">Fix these first</h2>
+      <div id="ck-issues" style="display:flex;flex-direction:column;gap:14px"></div>
+      <div class="ck-locked" id="ck-locked" hidden>
+        <b style="font-family:var(--display);font-size:18px;display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#55607E" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span id="ck-locked-title"></span></b>
+        <div class="ck-chips" id="ck-chips"></div>
+      </div>
+      <div class="ck-cta">
+        <div><b>See every issue and how to fix it</b><span>Install MerchLight free. Your full score in 2 minutes, every product page, plus Google Merchant Center and your Google &amp; Meta ads.</span></div>
+        <a class="ck-btn" href="https://apps.shopify.com/merchlight-store-health-check?utm_source=merchlight.com&amp;utm_medium=free_check&amp;utm_campaign=result" target="_blank" rel="noopener" data-install>Add to Shopify, free</a>
+      </div>
+      <form class="ck-mail" id="ck-mail" novalidate>
+        <div style="flex:1 1 300px;min-width:0"><label for="ck-email">Not ready to install? Get this report by email</label><small>With the fix for each problem. No newsletter unless you ask.</small></div>
+        <input id="ck-email" type="email" autocomplete="email" placeholder="you@yourstore.com" required>
+        <button type="submit" id="ck-mail-go">Send my report</button>
+      </form>
+      <p style="margin:0;text-align:center"><a href="#" id="ck-again">Check another store</a></p>
+    </section>
+
+    <section class="ck-steps" id="ck-steps" aria-label="How it works">
+      <div class="ck-card"><b>1 · Paste your store</b><span>Any Shopify store: yours, a client's, or one you're about to launch.</span></div>
+      <div class="ck-card"><b>2 · Get your score</b><span>A score and the 3 problems that cost the most, from product pages to speed.</span></div>
+      <div class="ck-card"><b>3 · Fix it step by step</b><span>Install MerchLight free to see every issue, your Google and Meta ads, and how to fix each one.</span></div>
+    </section>
+  </main>
+  <footer>
+    <div class="row">
+      <span>© 2026 MerchLight · Operated by Rainito Lopes, Edgware, London, United Kingdom</span>
+      <nav aria-label="Legal">
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a><a href="/guide/">User guide</a><a href="/blog/">Blog</a><a href="/partners/">Partners</a>
+        <a href="mailto:support@merchlight.com">support@merchlight.com</a><a class="ml-ig-foot" href="https://www.instagram.com/merchlightapp/" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@merchlightapp</a>
+      </nav>
+    </div>
+  </footer>
+</div>
+
+<div class="ck-modal" id="ck-modal" aria-hidden="true">
+  <div class="ck-dialog" role="dialog" aria-modal="true" aria-labelledby="ck-why-title">
+    <h2 id="ck-why-title">We could only check part of your store</h2>
+    <p>From outside, MerchLight only sees your public pages. That's why this score stops at 70, even when everything we can see looks right.</p>
+    <div class="ck-list">
+      <b style="font-family:var(--display)">Not checked yet:</b>
+      <span>· Every product page, not just a sample</span>
+      <span>· Google and Meta ads that spend more than they earn</span>
+      <span>· Products disapproved in Google Merchant Center</span>
+      <span>· Abandoned checkouts you could win back</span>
+    </div>
+    <p>These are usually the problems that cost the most. Install MerchLight free to get your full score in 2 minutes.</p>
+    <div class="ck-row">
+      <a class="ck-btn" href="https://apps.shopify.com/merchlight-store-health-check?utm_source=merchlight.com&amp;utm_medium=free_check&amp;utm_campaign=popup" target="_blank" rel="noopener" data-install>Get my full score, free</a>
+      <button type="button" class="ck-sec" id="ck-close">See my problems first</button>
+    </div>
+  </div>
+</div>
+
+<div class="ck-consent" id="ck-consent" role="region" aria-label="Cookies">
+  <p>Can we use cookies from Google and Meta to measure which ads bring people to this page? The check works the same either way. <a href="/privacy/#cookies">More</a></p>
+  <button type="button" id="ck-no" style="background:#fff;border:1px solid var(--line);color:var(--ink)">No thanks</button>
+  <button type="button" id="ck-yes" style="background:var(--indigo);border:0;color:#fff">Allow</button>
+</div>
+
+<script src="/assets/signin.js?v=20261208b" defer></script>
+<script src="/check/check.js?v=20261217" defer></script>
+</body>
+</html>
