@@ -22,7 +22,8 @@
       none: "We didn't find problems on your public pages",
       found: function (n) { return "Your store has " + n + " problem" + (n === 1 ? "" : "s") + " likely costing you sales"; },
       more: function (n) { return n + " more issue" + (n === 1 ? "" : "s") + " found"; },
-      send: "Send my report", sending: "Sending…", sent: "Sent ✓", checkEmail: "Check your email", retry: "Try again"
+      send: "Send my report", sending: "Sending…", sent: "Sent ✓", checkEmail: "Check your email", retry: "Try again",
+      speedPending: "Still testing your speed on a phone…", speedDone: "Phone speed tested ✓"
     },
     es: {
       groups: { product: "Páginas de producto", boosters: "Impulsores de conversión", speed: "Velocidad", trust: "Confianza y políticas" },
@@ -36,7 +37,8 @@
       none: "No encontramos problemas en tus páginas públicas",
       found: function (n) { return "Tu tienda tiene " + n + " problema" + (n === 1 ? "" : "s") + " que probablemente te " + (n === 1 ? "está" : "están") + " costando ventas"; },
       more: function (n) { return n + (n === 1 ? " problema más encontrado" : " problemas más encontrados"); },
-      send: "Enviar mi informe", sending: "Enviando…", sent: "Enviado ✓", checkEmail: "Revisa tu email", retry: "Inténtalo de nuevo"
+      send: "Enviar mi informe", sending: "Enviando…", sent: "Enviado ✓", checkEmail: "Revisa tu email", retry: "Inténtalo de nuevo",
+      speedPending: "Todavía midiendo la velocidad en el móvil…", speedDone: "Velocidad en el móvil medida ✓"
     },
     "pt-BR": {
       groups: { product: "Páginas de produto", boosters: "Boosters de conversão", speed: "Velocidade", trust: "Confiança e políticas" },
@@ -50,7 +52,8 @@
       none: "Não encontramos problemas nas suas páginas públicas",
       found: function (n) { return n === 1 ? "Sua loja tem 1 problema que provavelmente está custando vendas" : "Sua loja tem " + n + " problemas que provavelmente estão custando vendas"; },
       more: function (n) { return n === 1 ? "Mais 1 problema encontrado" : "Mais " + n + " problemas encontrados"; },
-      send: "Enviar meu relatório", sending: "Enviando…", sent: "Enviado ✓", checkEmail: "Confira seu email", retry: "Tente de novo"
+      send: "Enviar meu relatório", sending: "Enviando…", sent: "Enviado ✓", checkEmail: "Confira seu email", retry: "Tente de novo",
+      speedPending: "Ainda medindo a velocidade no celular…", speedDone: "Velocidade no celular medida ✓"
     },
     "pt-PT": {
       groups: { product: "Páginas de produto", boosters: "Boosters de conversão", speed: "Velocidade", trust: "Confiança e políticas" },
@@ -64,7 +67,8 @@
       none: "Não encontrámos problemas nas tuas páginas públicas",
       found: function (n) { return n === 1 ? "A tua loja tem 1 problema que provavelmente te está a custar vendas" : "A tua loja tem " + n + " problemas que provavelmente te estão a custar vendas"; },
       more: function (n) { return n === 1 ? "Mais 1 problema encontrado" : "Mais " + n + " problemas encontrados"; },
-      send: "Enviar o meu relatório", sending: "A enviar…", sent: "Enviado ✓", checkEmail: "Confirma o teu email", retry: "Tentar outra vez"
+      send: "Enviar o meu relatório", sending: "A enviar…", sent: "Enviado ✓", checkEmail: "Confirma o teu email", retry: "Tentar outra vez",
+      speedPending: "Ainda a medir a velocidade no telemóvel…", speedDone: "Velocidade no telemóvel medida ✓"
     },
     fr: {
       groups: { product: "Fiches produit", boosters: "Boosters de conversion", speed: "Vitesse", trust: "Confiance et politiques" },
@@ -78,7 +82,8 @@
       none: "Aucun problème trouvé sur vos pages publiques",
       found: function (n) { return n === 1 ? "Votre boutique a 1 problème qui vous coûte probablement des ventes" : "Votre boutique a " + n + " problèmes qui vous coûtent probablement des ventes"; },
       more: function (n) { return n === 1 ? "1 autre problème trouvé" : n + " autres problèmes trouvés"; },
-      send: "Envoyer mon rapport", sending: "Envoi…", sent: "Envoyé ✓", checkEmail: "Vérifiez votre e-mail", retry: "Réessayer"
+      send: "Envoyer mon rapport", sending: "Envoi…", sent: "Envoyé ✓", checkEmail: "Vérifiez votre e-mail", retry: "Réessayer",
+      speedPending: "Mesure de la vitesse sur mobile en cours…", speedDone: "Vitesse sur mobile mesurée ✓"
     },
     de: {
       groups: { product: "Produktseiten", boosters: "Conversion-Booster", speed: "Geschwindigkeit", trust: "Vertrauen und Richtlinien" },
@@ -92,7 +97,8 @@
       none: "Keine Probleme auf deinen öffentlichen Seiten gefunden",
       found: function (n) { return n === 1 ? "Dein Shop hat 1 Problem, das dich wahrscheinlich Verkäufe kostet" : "Dein Shop hat " + n + " Probleme, die dich wahrscheinlich Verkäufe kosten"; },
       more: function (n) { return n === 1 ? "1 weiteres Problem gefunden" : n + " weitere Probleme gefunden"; },
-      send: "Bericht senden", sending: "Wird gesendet…", sent: "Gesendet ✓", checkEmail: "Prüfe deine E-Mail", retry: "Nochmal versuchen"
+      send: "Bericht senden", sending: "Wird gesendet…", sent: "Gesendet ✓", checkEmail: "Prüfe deine E-Mail", retry: "Nochmal versuchen",
+      speedPending: "Geschwindigkeit auf dem Handy wird noch gemessen…", speedDone: "Handy-Geschwindigkeit gemessen ✓"
     },
     sv: {
       groups: { product: "Produktsidor", boosters: "Konverteringsboostrar", speed: "Hastighet", trust: "Förtroende och policyer" },
@@ -106,7 +112,8 @@
       none: "Vi hittade inga problem på dina offentliga sidor",
       found: function (n) { return "Din butik har " + n + " problem som troligen kostar dig försäljning"; },
       more: function (n) { return n + " problem till hittades"; },
-      send: "Skicka min rapport", sending: "Skickar…", sent: "Skickat ✓", checkEmail: "Kontrollera din e-post", retry: "Försök igen"
+      send: "Skicka min rapport", sending: "Skickar…", sent: "Skickat ✓", checkEmail: "Kontrollera din e-post", retry: "Försök igen",
+      speedPending: "Mäter fortfarande hastigheten i mobilen…", speedDone: "Mobilhastighet uppmätt ✓"
     },
     hi: {
       groups: { product: "प्रोडक्ट पेज", boosters: "कन्वर्ज़न बूस्टर", speed: "स्पीड", trust: "भरोसा और नीतियां" },
@@ -120,7 +127,8 @@
       none: "आपके पब्लिक पेजों पर कोई समस्या नहीं मिली",
       found: function (n) { return "आपके स्टोर में " + n + " समस्याएं हैं जो शायद बिक्री घटा रही हैं"; },
       more: function (n) { return n + " और समस्याएं मिलीं"; },
-      send: "मेरी रिपोर्ट भेजें", sending: "भेज रहे हैं…", sent: "भेज दी ✓", checkEmail: "अपना ईमेल जांचें", retry: "फिर कोशिश करें"
+      send: "मेरी रिपोर्ट भेजें", sending: "भेज रहे हैं…", sent: "भेज दी ✓", checkEmail: "अपना ईमेल जांचें", retry: "फिर कोशिश करें",
+      speedPending: "फ़ोन पर स्पीड अभी जांची जा रही है…", speedDone: "फ़ोन स्पीड जांच ली ✓"
     }
   }[LANG];
   var GROUP_LABEL = TEXT.groups;
@@ -159,16 +167,23 @@
     window.fbq("init", PIXEL_ID);
     window.fbq("track", "PageView");
   }
+  // Events before the visitor answers the cookie question wait here; "Allow" sends them, "No" drops them.
+  var queued = [];
   function track(gaEvent, params, fbEvent) {
-    if (!tracking) return;
+    if (!tracking) { if (readConsent() !== "no" && queued.length < 20) queued.push([gaEvent, params, fbEvent]); return; }
     try { window.gtag("event", gaEvent, params || {}); } catch (e) {}
     try { if (fbEvent) window.fbq("track", fbEvent, params || {}); else window.fbq("trackCustom", gaEvent, params || {}); } catch (e) {}
   }
+  // The cookie question waits until the visitor has seen their result: on phones the banner used to
+  // cover the "Check my store" button (and the box itself once the keyboard opened).
   var consent = readConsent();
   if (consent === "yes") loadTags();
-  else if (consent !== "no") $("ck-consent").classList.add("open");
-  $("ck-yes").addEventListener("click", function () { saveConsent("yes"); $("ck-consent").classList.remove("open"); loadTags(); });
-  $("ck-no").addEventListener("click", function () { saveConsent("no"); $("ck-consent").classList.remove("open"); });
+  function askConsent() { if (readConsent() !== "yes" && readConsent() !== "no") $("ck-consent").classList.add("open"); }
+  $("ck-yes").addEventListener("click", function () {
+    saveConsent("yes"); $("ck-consent").classList.remove("open"); loadTags();
+    var q = queued; queued = []; q.forEach(function (e) { track(e[0], e[1], e[2]); });
+  });
+  $("ck-no").addEventListener("click", function () { saveConsent("no"); queued = []; $("ck-consent").classList.remove("open"); });
 
   // ---- Language hint: offer the page in the browser's language (never switches by itself) ----
   (function () {
@@ -226,6 +241,9 @@
       .then(function (r) { return r.json().catch(function () { return { ok: false, message: TEXT.wrong }; }); });
   }
 
+  // Funnel: count the visit (no cookies; the server keeps only an anonymous hash).
+  try { post({ intent: "view", lang: LANG, src: SRC }).catch(function () {}); } catch (e) {}
+
   var messages = TEXT.ticker;
   var ticker = null;
   function startTicker() {
@@ -253,8 +271,19 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && modal.classList.contains("open")) closeModal(); });
 
   // ---- Result ----
-  function render(r) {
-    lastId = r.id || null;
+  function speedLine(text) {
+    var line = $("ck-speedline");
+    if (!line) {
+      line = el("p", "", "");
+      line.id = "ck-speedline";
+      line.style.cssText = "margin:6px 0 0;font-size:14px;font-weight:700;color:var(--indigo)";
+      $("ck-headline").parentNode.insertBefore(line, $("ck-headline").nextSibling);
+    }
+    line.textContent = text;
+    line.hidden = !text;
+  }
+  function render(r, update) {
+    lastId = r.id || lastId;
     lastDomain = r.domain;
     $("ck-score").textContent = r.score;
     $("ck-domain").textContent = r.domain + TEXT.publicCheck;
@@ -280,6 +309,8 @@
       r.locked.forEach(function (g) { chips.appendChild(el("span", "", (GROUP_LABEL[g.group] || g.group) + " ×" + g.count)); });
       locked.hidden = false;
     } else locked.hidden = true;
+    speedLine(r.speedPending ? TEXT.speedPending : update ? TEXT.speedDone : "");
+    if (update) return;
     $("ck-mail").hidden = false;
     $("ck-mail-go").disabled = false;
     $("ck-mail-go").textContent = TEXT.send;
@@ -287,6 +318,13 @@
     steps.hidden = true;
     result.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
     setTimeout(openModal, 1800);
+    setTimeout(askConsent, 6000);
+    if (r.speedPending && r.id) {
+      var id = r.id;
+      post({ intent: "speed", id: id, lang: LANG })
+        .then(function (r2) { if (r2 && r2.ok && lastId === id) render(r2, true); else if (lastId === id) speedLine(""); })
+        .catch(function () { if (lastId === id) speedLine(""); });
+    }
   }
 
   form.addEventListener("submit", function (e) {
