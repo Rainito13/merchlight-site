@@ -7,7 +7,8 @@
   var PIXEL_ID = "1684789826466542";
   var CONSENT_KEY = "ml_consent";
   // The page language decides the API language and every text this script writes.
-  var LANG = (document.documentElement.lang || "en").slice(0, 2) === "es" ? "es" : "en";
+  var PAGES = { en: "/check/", es: "/es/check/", "pt-BR": "/pt-br/check/", "pt-PT": "/pt/check/", fr: "/fr/check/", de: "/de/check/", sv: "/sv/check/", hi: "/hi/check/" };
+  var LANG = PAGES[document.documentElement.lang] ? document.documentElement.lang : "en";
   var TEXT = {
     en: {
       groups: { product: "Product pages", boosters: "Conversion boosters", speed: "Speed", trust: "Trust & policies" },
@@ -36,6 +37,90 @@
       found: function (n) { return "Tu tienda tiene " + n + " problema" + (n === 1 ? "" : "s") + " que probablemente te " + (n === 1 ? "está" : "están") + " costando ventas"; },
       more: function (n) { return n + (n === 1 ? " problema más encontrado" : " problemas más encontrados"); },
       send: "Enviar mi informe", sending: "Enviando…", sent: "Enviado ✓", checkEmail: "Revisa tu email", retry: "Inténtalo de nuevo"
+    },
+    "pt-BR": {
+      groups: { product: "Páginas de produto", boosters: "Boosters de conversão", speed: "Velocidade", trust: "Confiança e políticas" },
+      severity: { high: "Alto impacto", medium: "Médio", low: "Vale corrigir" },
+      issue: "Problema",
+      ticker: ["Abrindo sua loja…", "Lendo suas páginas de produto…", "Procurando avaliações, checkout expresso e páginas de confiança…", "Testando a velocidade no celular…", "Ordenando o que mais custa…"],
+      wrong: "Algo deu errado. Tente de novo em um minuto.",
+      offline: "Não conseguimos conectar à MerchLight. Confira sua conexão e tente de novo.",
+      paste: "Cole primeiro o endereço da sua loja.",
+      publicCheck: " · diagnóstico público",
+      none: "Não encontramos problemas nas suas páginas públicas",
+      found: function (n) { return n === 1 ? "Sua loja tem 1 problema que provavelmente está custando vendas" : "Sua loja tem " + n + " problemas que provavelmente estão custando vendas"; },
+      more: function (n) { return n === 1 ? "Mais 1 problema encontrado" : "Mais " + n + " problemas encontrados"; },
+      send: "Enviar meu relatório", sending: "Enviando…", sent: "Enviado ✓", checkEmail: "Confira seu email", retry: "Tente de novo"
+    },
+    "pt-PT": {
+      groups: { product: "Páginas de produto", boosters: "Boosters de conversão", speed: "Velocidade", trust: "Confiança e políticas" },
+      severity: { high: "Alto impacto", medium: "Médio", low: "Vale corrigir" },
+      issue: "Problema",
+      ticker: ["A abrir a tua loja…", "A ler as tuas páginas de produto…", "A procurar avaliações, checkout expresso e páginas de confiança…", "A testar a velocidade no telemóvel…", "A ordenar o que mais custa…"],
+      wrong: "Algo correu mal. Tenta outra vez daqui a um minuto.",
+      offline: "Não conseguimos ligar à MerchLight. Confirma a tua ligação e tenta outra vez.",
+      paste: "Cola primeiro o endereço da tua loja.",
+      publicCheck: " · diagnóstico público",
+      none: "Não encontrámos problemas nas tuas páginas públicas",
+      found: function (n) { return n === 1 ? "A tua loja tem 1 problema que provavelmente te está a custar vendas" : "A tua loja tem " + n + " problemas que provavelmente te estão a custar vendas"; },
+      more: function (n) { return n === 1 ? "Mais 1 problema encontrado" : "Mais " + n + " problemas encontrados"; },
+      send: "Enviar o meu relatório", sending: "A enviar…", sent: "Enviado ✓", checkEmail: "Confirma o teu email", retry: "Tentar outra vez"
+    },
+    fr: {
+      groups: { product: "Fiches produit", boosters: "Boosters de conversion", speed: "Vitesse", trust: "Confiance et politiques" },
+      severity: { high: "Impact élevé", medium: "Moyen", low: "À corriger" },
+      issue: "Problème",
+      ticker: ["Ouverture de votre boutique…", "Lecture de vos fiches produit…", "Recherche des avis, du paiement express et des pages de confiance…", "Test de la vitesse sur mobile…", "Classement de ce qui coûte le plus…"],
+      wrong: "Un problème est survenu. Réessayez dans une minute.",
+      offline: "Impossible de joindre MerchLight. Vérifiez votre connexion et réessayez.",
+      paste: "Collez d'abord l'adresse de votre boutique.",
+      publicCheck: " · diagnostic public",
+      none: "Aucun problème trouvé sur vos pages publiques",
+      found: function (n) { return n === 1 ? "Votre boutique a 1 problème qui vous coûte probablement des ventes" : "Votre boutique a " + n + " problèmes qui vous coûtent probablement des ventes"; },
+      more: function (n) { return n === 1 ? "1 autre problème trouvé" : n + " autres problèmes trouvés"; },
+      send: "Envoyer mon rapport", sending: "Envoi…", sent: "Envoyé ✓", checkEmail: "Vérifiez votre e-mail", retry: "Réessayer"
+    },
+    de: {
+      groups: { product: "Produktseiten", boosters: "Conversion-Booster", speed: "Geschwindigkeit", trust: "Vertrauen und Richtlinien" },
+      severity: { high: "Hohe Wirkung", medium: "Mittel", low: "Lohnt sich" },
+      issue: "Problem",
+      ticker: ["Shop wird geöffnet…", "Produktseiten werden gelesen…", "Suche nach Bewertungen, Express-Checkout und Vertrauensseiten…", "Geschwindigkeit auf dem Handy wird getestet…", "Probleme werden nach Kosten sortiert…"],
+      wrong: "Etwas ist schiefgelaufen. Versuch es in einer Minute noch einmal.",
+      offline: "MerchLight ist nicht erreichbar. Prüfe deine Verbindung und versuch es noch einmal.",
+      paste: "Füge zuerst die Adresse deines Shops ein.",
+      publicCheck: " · öffentlicher Check",
+      none: "Keine Probleme auf deinen öffentlichen Seiten gefunden",
+      found: function (n) { return n === 1 ? "Dein Shop hat 1 Problem, das dich wahrscheinlich Verkäufe kostet" : "Dein Shop hat " + n + " Probleme, die dich wahrscheinlich Verkäufe kosten"; },
+      more: function (n) { return n === 1 ? "1 weiteres Problem gefunden" : n + " weitere Probleme gefunden"; },
+      send: "Bericht senden", sending: "Wird gesendet…", sent: "Gesendet ✓", checkEmail: "Prüfe deine E-Mail", retry: "Nochmal versuchen"
+    },
+    sv: {
+      groups: { product: "Produktsidor", boosters: "Konverteringsboostrar", speed: "Hastighet", trust: "Förtroende och policyer" },
+      severity: { high: "Stor påverkan", medium: "Medel", low: "Värt att åtgärda" },
+      issue: "Problem",
+      ticker: ["Öppnar din butik…", "Läser dina produktsidor…", "Letar efter recensioner, expresskassa och förtroendesidor…", "Testar hastigheten i mobilen…", "Sorterar det som kostar mest…"],
+      wrong: "Något gick fel. Försök igen om en minut.",
+      offline: "Vi nådde inte MerchLight. Kontrollera din anslutning och försök igen.",
+      paste: "Klistra in din butiks adress först.",
+      publicCheck: " · offentlig kontroll",
+      none: "Vi hittade inga problem på dina offentliga sidor",
+      found: function (n) { return "Din butik har " + n + " problem som troligen kostar dig försäljning"; },
+      more: function (n) { return n + " problem till hittades"; },
+      send: "Skicka min rapport", sending: "Skickar…", sent: "Skickat ✓", checkEmail: "Kontrollera din e-post", retry: "Försök igen"
+    },
+    hi: {
+      groups: { product: "प्रोडक्ट पेज", boosters: "कन्वर्ज़न बूस्टर", speed: "स्पीड", trust: "भरोसा और नीतियां" },
+      severity: { high: "ज़्यादा असर", medium: "मध्यम", low: "ठीक करने लायक" },
+      issue: "समस्या",
+      ticker: ["आपका स्टोर खोल रहे हैं…", "आपके प्रोडक्ट पेज पढ़ रहे हैं…", "रिव्यू, एक्सप्रेस चेकआउट और भरोसे वाले पेज ढूंढ रहे हैं…", "फ़ोन पर स्पीड जांच रहे हैं…", "सबसे महंगी समस्याएं छांट रहे हैं…"],
+      wrong: "कुछ गलत हो गया। एक मिनट बाद फिर कोशिश करें।",
+      offline: "MerchLight से कनेक्ट नहीं हो पाया। अपना कनेक्शन जांचें और फिर कोशिश करें।",
+      paste: "पहले अपने स्टोर का पता डालें।",
+      publicCheck: " · पब्लिक जांच",
+      none: "आपके पब्लिक पेजों पर कोई समस्या नहीं मिली",
+      found: function (n) { return "आपके स्टोर में " + n + " समस्याएं हैं जो शायद बिक्री घटा रही हैं"; },
+      more: function (n) { return n + " और समस्याएं मिलीं"; },
+      send: "मेरी रिपोर्ट भेजें", sending: "भेज रहे हैं…", sent: "भेज दी ✓", checkEmail: "अपना ईमेल जांचें", retry: "फिर कोशिश करें"
     }
   }[LANG];
   var GROUP_LABEL = TEXT.groups;
@@ -84,6 +169,48 @@
   else if (consent !== "no") $("ck-consent").classList.add("open");
   $("ck-yes").addEventListener("click", function () { saveConsent("yes"); $("ck-consent").classList.remove("open"); loadTags(); });
   $("ck-no").addEventListener("click", function () { saveConsent("no"); $("ck-consent").classList.remove("open"); });
+
+  // ---- Language hint: offer the page in the browser's language (never switches by itself) ----
+  (function () {
+    var HINT = {
+      en: ["See this page in English?", "Yes"], es: ["¿Ver esta página en español?", "Sí"],
+      "pt-BR": ["Ver esta página em português?", "Sim"], "pt-PT": ["Ver esta página em português?", "Sim"],
+      fr: ["Voir cette page en français ?", "Oui"], de: ["Diese Seite auf Deutsch ansehen?", "Ja"],
+      sv: ["Visa sidan på svenska?", "Ja"], hi: ["यह पेज हिन्दी में देखें?", "हां"]
+    };
+    var box = $("ck-langhint");
+    if (!box) return;
+    try { if (sessionStorage.getItem("ml_langhint") === "no") return; } catch (e) {}
+    var want = null;
+    (navigator.languages || [navigator.language || ""]).some(function (raw) {
+      var l = String(raw).toLowerCase();
+      if (l === "pt-pt") want = "pt-PT";
+      else if (l.indexOf("pt") === 0) want = "pt-BR";
+      else if (l.indexOf("es") === 0) want = "es";
+      else if (l.indexOf("fr") === 0) want = "fr";
+      else if (l.indexOf("de") === 0) want = "de";
+      else if (l.indexOf("sv") === 0) want = "sv";
+      else if (l.indexOf("hi") === 0) want = "hi";
+      else if (l.indexOf("en") === 0) want = "en";
+      return !!want;
+    });
+    // People from ads land on the page the ad chose; only suggest, and not if it's the same family.
+    if (!want || want === LANG || (want.slice(0, 2) === "pt" && LANG.slice(0, 2) === "pt")) return;
+    var h = HINT[want];
+    box.textContent = h[0];
+    var go = document.createElement("a");
+    go.href = PAGES[want] + location.search;
+    go.hreflang = want;
+    go.textContent = h[1];
+    var close = document.createElement("button");
+    close.type = "button";
+    close.setAttribute("aria-label", "×");
+    close.textContent = "×";
+    close.addEventListener("click", function () { box.hidden = true; try { sessionStorage.setItem("ml_langhint", "no"); } catch (e) {} });
+    box.appendChild(go);
+    box.appendChild(close);
+    box.hidden = false;
+  })();
 
   // ---- Helpers ----
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; }
