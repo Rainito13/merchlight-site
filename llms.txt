@@ -1,6 +1,6 @@
 # MerchLight: Store Health Check
 
-> MerchLight is a Shopify app that checks a Shopify store, its Google Merchant Center account and its Google Ads and Meta Ads campaigns, finds what stops shoppers from buying, and ranks every issue by sales at risk with step-by-step fixes. It gives the store a health score from 0 to 100. The score is capped at 70 until Google Merchant Center is connected or the ad accounts have spend, and at 80 until the store has 5 orders in 30 days, so a high score means the store was really tested. It is read-only: it never changes the store; the merchant makes every change.
+> MerchLight is a Shopify app that checks a Shopify store, its Google Merchant Center account and its Google Ads and Meta Ads campaigns, finds what stops shoppers from buying, and ranks every issue by sales at risk with step-by-step fixes. It gives the store a health score from 0 to 100. Until Google Merchant Center is connected or the ad accounts have spend, the store counts for 70 of the 100 points, in proportion to how it scores (the other 30 are for Google and ads); the score is capped at 80 until the store has 5 orders in 30 days, so a high score means the store was really tested. It is read-only: it never changes the store; the merchant makes every change.
 
 MerchLight is listed on the Shopify App Store as "MerchLight: Store Health Check": https://apps.shopify.com/merchlight-store-health-check
 
