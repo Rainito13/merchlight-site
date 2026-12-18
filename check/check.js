@@ -1,4 +1,4 @@
-// MerchLight — free store check (merchlight.com/check).
+// MerchLight — free store check (merchlight.com/check, merchlight.com/es/check).
 // Calls the app's public endpoint; Google and Meta tags load only if the visitor allows cookies.
 (function () {
   "use strict";
@@ -6,12 +6,52 @@
   var GA_ID = "G-3SP6N1WWKG";
   var PIXEL_ID = "1684789826466542";
   var CONSENT_KEY = "ml_consent";
-  var GROUP_LABEL = { product: "Product pages", boosters: "Conversion boosters", speed: "Speed", trust: "Trust & policies" };
-  var SEVERITY_LABEL = { high: "High impact", medium: "Medium", low: "Worth fixing" };
+  // The page language decides the API language and every text this script writes.
+  var LANG = (document.documentElement.lang || "en").slice(0, 2) === "es" ? "es" : "en";
+  var TEXT = {
+    en: {
+      groups: { product: "Product pages", boosters: "Conversion boosters", speed: "Speed", trust: "Trust & policies" },
+      severity: { high: "High impact", medium: "Medium", low: "Worth fixing" },
+      issue: "Issue",
+      ticker: ["Opening your store…", "Reading your product pages…", "Looking for reviews, express checkout and trust pages…", "Testing speed on a phone…", "Ranking what costs the most…"],
+      wrong: "Something went wrong. Try again in a minute.",
+      offline: "We couldn't reach MerchLight. Check your connection and try again.",
+      paste: "Paste your store's address first.",
+      publicCheck: " · public check",
+      none: "We didn't find problems on your public pages",
+      found: function (n) { return "Your store has " + n + " problem" + (n === 1 ? "" : "s") + " likely costing you sales"; },
+      more: function (n) { return n + " more issue" + (n === 1 ? "" : "s") + " found"; },
+      send: "Send my report", sending: "Sending…", sent: "Sent ✓", checkEmail: "Check your email", retry: "Try again"
+    },
+    es: {
+      groups: { product: "Páginas de producto", boosters: "Impulsores de conversión", speed: "Velocidad", trust: "Confianza y políticas" },
+      severity: { high: "Alto impacto", medium: "Medio", low: "Conviene arreglar" },
+      issue: "Problema",
+      ticker: ["Abriendo tu tienda…", "Leyendo tus páginas de producto…", "Buscando reseñas, pago exprés y páginas de confianza…", "Probando la velocidad en el móvil…", "Ordenando lo que más te cuesta…"],
+      wrong: "Algo salió mal. Inténtalo de nuevo en un minuto.",
+      offline: "No pudimos conectar con MerchLight. Revisa tu conexión e inténtalo de nuevo.",
+      paste: "Primero pega la dirección de tu tienda.",
+      publicCheck: " · diagnóstico público",
+      none: "No encontramos problemas en tus páginas públicas",
+      found: function (n) { return "Tu tienda tiene " + n + " problema" + (n === 1 ? "" : "s") + " que probablemente te " + (n === 1 ? "está" : "están") + " costando ventas"; },
+      more: function (n) { return n + (n === 1 ? " problema más encontrado" : " problemas más encontrados"); },
+      send: "Enviar mi informe", sending: "Enviando…", sent: "Enviado ✓", checkEmail: "Revisa tu email", retry: "Inténtalo de nuevo"
+    }
+  }[LANG];
+  var GROUP_LABEL = TEXT.groups;
+  var SEVERITY_LABEL = TEXT.severity;
+
+  // Where the visitor came from (ad UTM tags or the referring site), for the admin. No cookies, no ids.
+  var SRC = (function () {
+    var q = new URLSearchParams(location.search), out = {};
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach(function (k) { if (q.get(k)) out[k] = q.get(k).slice(0, 60); });
+    try { if (document.referrer) out.ref = new URL(document.referrer).hostname; } catch (e) {}
+    return out;
+  })();
 
   var $ = function (id) { return document.getElementById(id); };
   var form = $("ck-form"), input = $("ck-url"), go = $("ck-go"), status = $("ck-status"), errorBox = $("ck-error");
-  var result = $("ck-result"), steps = $("ck-steps"), modal = $("ck-modal");
+  var result = $("ck-result"), steps = $("ck-steps"), modal = $("ck-modal"), pre = $("ck-pre");
   var lastId = null, lastDomain = null, lastFocus = null;
 
   // ---- Consent and tracking ----
@@ -48,12 +88,18 @@
   // ---- Helpers ----
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; }
   function showError(msg) { errorBox.textContent = msg; errorBox.hidden = false; }
+  // Password-protected store: a store about to launch, so offer the app instead of an error.
+  function showPreLaunch(domain) {
+    $("ck-pre-store").textContent = domain || "";
+    pre.hidden = false;
+    track("free_check_password", { store: domain });
+  }
   function post(body) {
     return fetch(API, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(body) })
-      .then(function (r) { return r.json().catch(function () { return { ok: false, message: "Something went wrong. Try again in a minute." }; }); });
+      .then(function (r) { return r.json().catch(function () { return { ok: false, message: TEXT.wrong }; }); });
   }
 
-  var messages = ["Opening your store…", "Reading your product pages…", "Looking for reviews, express checkout and trust pages…", "Testing speed on a phone…", "Ranking what costs the most…"];
+  var messages = TEXT.ticker;
   var ticker = null;
   function startTicker() {
     var i = 0;
@@ -84,17 +130,15 @@
     lastId = r.id || null;
     lastDomain = r.domain;
     $("ck-score").textContent = r.score;
-    $("ck-domain").textContent = r.domain + " · public check";
+    $("ck-domain").textContent = r.domain + TEXT.publicCheck;
     var n = r.top.length;
-    $("ck-headline").textContent = n === 0
-      ? "We didn't find problems on your public pages"
-      : "Your store has " + n + " problem" + (n === 1 ? "" : "s") + " likely costing you sales";
+    $("ck-headline").textContent = n === 0 ? TEXT.none : TEXT.found(n);
     $("ck-fix-title").hidden = n === 0;
     var list = $("ck-issues");
     list.textContent = "";
     r.top.forEach(function (issue) {
       var card = el("div", "ck-issue");
-      card.appendChild(el("span", "ck-tag " + issue.severity, SEVERITY_LABEL[issue.severity] || "Issue"));
+      card.appendChild(el("span", "ck-tag " + issue.severity, SEVERITY_LABEL[issue.severity] || TEXT.issue));
       var body = el("div");
       body.style.minWidth = "0";
       body.appendChild(el("b", "", issue.title));
@@ -105,13 +149,13 @@
     var locked = $("ck-locked"), chips = $("ck-chips");
     chips.textContent = "";
     if (r.lockedTotal > 0) {
-      $("ck-locked-title").textContent = r.lockedTotal + " more issue" + (r.lockedTotal === 1 ? "" : "s") + " found";
+      $("ck-locked-title").textContent = TEXT.more(r.lockedTotal);
       r.locked.forEach(function (g) { chips.appendChild(el("span", "", (GROUP_LABEL[g.group] || g.group) + " ×" + g.count)); });
       locked.hidden = false;
     } else locked.hidden = true;
     $("ck-mail").hidden = false;
     $("ck-mail-go").disabled = false;
-    $("ck-mail-go").textContent = "Send my report";
+    $("ck-mail-go").textContent = TEXT.send;
     result.hidden = false;
     steps.hidden = true;
     result.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
@@ -121,37 +165,39 @@
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     errorBox.hidden = true;
+    pre.hidden = true;
     var url = input.value.trim();
-    if (!url) { showError("Paste your store's address first."); input.focus(); return; }
+    if (!url) { showError(TEXT.paste); input.focus(); return; }
     go.disabled = true;
     startTicker();
     track("free_check_started", { store: url });
-    post({ intent: "check", url: url })
+    post({ intent: "check", url: url, lang: LANG, src: SRC })
       .then(function (r) {
         stopTicker();
         go.disabled = false;
-        if (!r || !r.ok) { showError((r && r.message) || "Something went wrong. Try again in a minute."); return; }
+        if (r && r.error === "password") { showPreLaunch(url.replace(/^https?:\/\//i, "").split("/")[0].toLowerCase()); return; }
+        if (!r || !r.ok) { showError((r && r.message) || TEXT.wrong); return; }
         track("free_check_completed", { store: r.domain, score: r.score }, "Lead");
         render(r);
       })
-      .catch(function () { stopTicker(); go.disabled = false; showError("We couldn't reach MerchLight. Check your connection and try again."); });
+      .catch(function () { stopTicker(); go.disabled = false; showError(TEXT.offline); });
   });
 
   $("ck-mail").addEventListener("submit", function (e) {
     e.preventDefault();
     var email = $("ck-email").value.trim();
     var btn = $("ck-mail-go");
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { $("ck-email").focus(); btn.textContent = "Check your email"; return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { $("ck-email").focus(); btn.textContent = TEXT.checkEmail; return; }
     btn.disabled = true;
-    btn.textContent = "Sending…";
-    post({ intent: "email", id: lastId, email: email })
+    btn.textContent = TEXT.sending;
+    post({ intent: "email", id: lastId, email: email, lang: LANG })
       .then(function (r) {
         if (r && r.ok) {
-          btn.textContent = "Sent ✓";
+          btn.textContent = TEXT.sent;
           track("generate_lead", { store: lastDomain }, "CompleteRegistration");
-        } else { btn.disabled = false; btn.textContent = (r && r.message) || "Try again"; }
+        } else { btn.disabled = false; btn.textContent = (r && r.message) || TEXT.retry; }
       })
-      .catch(function () { btn.disabled = false; btn.textContent = "Try again"; });
+      .catch(function () { btn.disabled = false; btn.textContent = TEXT.retry; });
   });
 
   Array.prototype.forEach.call(document.querySelectorAll("[data-install]"), function (a) {
