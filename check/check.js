@@ -142,6 +142,9 @@
     return out;
   })();
 
+  // The ad click id stays in memory only; it is sent (with the check) only after the visitor clicks "Allow".
+  var CLICK = (function () { try { var f = new URLSearchParams(location.search).get("fbclid"); return f ? { fbclid: f.slice(0, 500), fbclidAt: Date.now() } : {}; } catch (e) { return {}; } })();
+
   var $ = function (id) { return document.getElementById(id); };
   var form = $("ck-form"), input = $("ck-url"), go = $("ck-go"), status = $("ck-status"), errorBox = $("ck-error");
   var result = $("ck-result"), steps = $("ck-steps"), modal = $("ck-modal"), pre = $("ck-pre");
@@ -169,10 +172,20 @@
   }
   // Events before the visitor answers the cookie question wait here; "Allow" sends them, "No" drops them.
   var queued = [];
-  function track(gaEvent, params, fbEvent) {
-    if (!tracking) { if (readConsent() !== "no" && queued.length < 20) queued.push([gaEvent, params, fbEvent]); return; }
+  function track(gaEvent, params, fbEvent, eventId) {
+    if (!tracking) { if (readConsent() !== "no" && queued.length < 20) queued.push([gaEvent, params, fbEvent, eventId]); return; }
     try { window.gtag("event", gaEvent, params || {}); } catch (e) {}
-    try { if (fbEvent) window.fbq("track", fbEvent, params || {}); else window.fbq("trackCustom", gaEvent, params || {}); } catch (e) {}
+    var opts = eventId ? { eventID: eventId } : undefined;
+    try { if (fbEvent) window.fbq("track", fbEvent, params || {}, opts); else window.fbq("trackCustom", gaEvent, params || {}, opts); } catch (e) {}
+  }
+  // Same check counted on the server too (Meta merges it with the pixel event by its id). Only with consent.
+  var leadSent = {};
+  function sendLead(id) {
+    if (!id || leadSent[id] || readConsent() !== "yes") return;
+    leadSent[id] = true;
+    var body = { intent: "consent", id: id, lang: LANG, page: location.href.split("?")[0] };
+    if (CLICK.fbclid) { body.fbclid = CLICK.fbclid; body.fbclidAt = CLICK.fbclidAt; }
+    try { post(body).catch(function () {}); } catch (e) {}
   }
   // The cookie question waits until the visitor has seen their result: on phones the banner used to
   // cover the "Check my store" button (and the box itself once the keyboard opened).
@@ -181,7 +194,8 @@
   function askConsent() { if (readConsent() !== "yes" && readConsent() !== "no") $("ck-consent").classList.add("open"); }
   $("ck-yes").addEventListener("click", function () {
     saveConsent("yes"); $("ck-consent").classList.remove("open"); loadTags();
-    var q = queued; queued = []; q.forEach(function (e) { track(e[0], e[1], e[2]); });
+    var q = queued; queued = []; q.forEach(function (e) { track(e[0], e[1], e[2], e[3]); });
+    sendLead(lastId);
   });
   $("ck-no").addEventListener("click", function () { saveConsent("no"); queued = []; $("ck-consent").classList.remove("open"); });
 
@@ -342,8 +356,9 @@
         go.disabled = false;
         if (r && r.error === "password") { showPreLaunch(url.replace(/^https?:\/\//i, "").split("/")[0].toLowerCase()); return; }
         if (!r || !r.ok) { showError((r && r.message) || TEXT.wrong); return; }
-        track("free_check_completed", { store: r.domain, score: r.score }, "Lead");
         render(r);
+        track("free_check_completed", { store: r.domain, score: r.score }, "Lead", r.id ? "chk_" + r.id : undefined);
+        sendLead(r.id);
       })
       .catch(function () { stopTicker(); go.disabled = false; showError(TEXT.offline); });
   });
