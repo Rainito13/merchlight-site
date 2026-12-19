@@ -284,6 +284,105 @@
   modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && modal.classList.contains("open")) closeModal(); });
 
+
+  // Result page: install block under the score, problems 2–3 behind the email, sticky install bar (phones).
+  var UP = {
+    en: { top: function (n) { return "See the 30 points we can't check from outside, and how to fix all " + n + " problems."; }, topSub: "Free plan · 2-minute setup · checks every product page, Google Merchant Center and your ads.", btn: "Add to Shopify, free",
+      gate: function (k) { return k === 1 ? "1 more problem + how to fix it" : k + " more problems + how to fix each one"; }, gateSub: "We email you the full report and 2 short tips. Unsubscribe anytime.", gateBtn: "Show them",
+      bar: function (n) { return "See all " + n + " problems and how to fix each one"; }, mailNote: "With the fix for each problem, plus 2 short tips. Unsubscribe anytime." },
+    es: { top: function (n) { return "Mira los 30 puntos que no podemos revisar desde fuera, y cómo arreglar los " + n + " problemas."; }, topSub: "Plan gratis · configuración en 2 minutos · revisa todas las páginas de producto, Google Merchant Center y tus anuncios.", btn: "Añadir a Shopify, gratis",
+      gate: function (k) { return k === 1 ? "1 problema más + cómo arreglarlo" : k + " problemas más + cómo arreglar cada uno"; }, gateSub: "Te enviamos el informe completo y 2 consejos cortos. Puedes darte de baja cuando quieras.", gateBtn: "Verlos",
+      bar: function (n) { return "Mira los " + n + " problemas y cómo arreglar cada uno"; }, mailNote: "Con cómo arreglar cada problema y 2 consejos cortos. Puedes darte de baja cuando quieras." },
+    "pt-BR": { top: function (n) { return "Veja os 30 pontos que não conseguimos verificar de fora, e como corrigir os " + n + " problemas."; }, topSub: "Plano grátis · configuração em 2 minutos · verifica todas as páginas de produto, Google Merchant Center e seus anúncios.", btn: "Adicionar à Shopify, grátis",
+      gate: function (k) { return k === 1 ? "Mais 1 problema + como corrigir" : "Mais " + k + " problemas + como corrigir cada um"; }, gateSub: "Enviamos o relatório completo e 2 dicas curtas por email. Cancele quando quiser.", gateBtn: "Ver",
+      bar: function (n) { return "Veja os " + n + " problemas e como corrigir cada um"; }, mailNote: "Com como corrigir cada problema e 2 dicas curtas. Cancele quando quiser." },
+    "pt-PT": { top: function (n) { return "Vê os 30 pontos que não conseguimos verificar de fora, e como corrigir os " + n + " problemas."; }, topSub: "Plano grátis · configuração em 2 minutos · verifica todas as páginas de produto, Google Merchant Center e os teus anúncios.", btn: "Adicionar à Shopify, grátis",
+      gate: function (k) { return k === 1 ? "Mais 1 problema + como corrigir" : "Mais " + k + " problemas + como corrigir cada um"; }, gateSub: "Enviamos-te o relatório completo e 2 dicas curtas por email. Cancelas quando quiseres.", gateBtn: "Ver",
+      bar: function (n) { return "Vê os " + n + " problemas e como corrigir cada um"; }, mailNote: "Com como corrigir cada problema e 2 dicas curtas. Cancelas quando quiseres." },
+    fr: { top: function (n) { return "Voyez les 30 points qu'on ne peut pas vérifier de l'extérieur, et comment corriger les " + n + " problèmes."; }, topSub: "Offre gratuite · installation en 2 minutes · vérifie toutes les fiches produit, Google Merchant Center et vos pubs.", btn: "Ajouter à Shopify, gratuit",
+      gate: function (k) { return k === 1 ? "1 problème de plus + comment le corriger" : k + " problèmes de plus + comment corriger chacun"; }, gateSub: "On vous envoie le rapport complet et 2 courts conseils. Désabonnement à tout moment.", gateBtn: "Les voir",
+      bar: function (n) { return "Voir les " + n + " problèmes et comment corriger chacun"; }, mailNote: "Avec la correction de chaque problème et 2 courts conseils. Désabonnement à tout moment." },
+    de: { top: function (n) { return "Sieh die 30 Punkte, die wir von außen nicht prüfen können, und wie du alle " + n + " Probleme behebst."; }, topSub: "Kostenloser Plan · Einrichtung in 2 Minuten · prüft jede Produktseite, Google Merchant Center und deine Anzeigen.", btn: "Zu Shopify hinzufügen, kostenlos",
+      gate: function (k) { return k === 1 ? "1 weiteres Problem + wie du es behebst" : k + " weitere Probleme + wie du jedes behebst"; }, gateSub: "Wir mailen dir den vollen Bericht und 2 kurze Tipps. Jederzeit abmelden.", gateBtn: "Anzeigen",
+      bar: function (n) { return "Alle " + n + " Probleme sehen und wie du jedes behebst"; }, mailNote: "Mit der Lösung für jedes Problem und 2 kurzen Tipps. Jederzeit abmelden." },
+    sv: { top: function (n) { return "Se de 30 poäng vi inte kan kontrollera utifrån, och hur du åtgärdar alla " + n + " problem."; }, topSub: "Gratisplan · igång på 2 minuter · kontrollerar varje produktsida, Google Merchant Center och dina annonser.", btn: "Lägg till i Shopify, gratis",
+      gate: function (k) { return k === 1 ? "1 problem till + hur du åtgärdar det" : k + " problem till + hur du åtgärdar vart och ett"; }, gateSub: "Vi mejlar hela rapporten och 2 korta tips. Avsluta när du vill.", gateBtn: "Visa dem",
+      bar: function (n) { return "Se alla " + n + " problem och hur du åtgärdar vart och ett"; }, mailNote: "Med hur du åtgärdar varje problem, plus 2 korta tips. Avsluta när du vill." },
+    hi: { top: function (n) { return "वे 30 पॉइंट देखें जो हम बाहर से नहीं जाँच सकते, और सभी " + n + " समस्याएँ कैसे ठीक करें।"; }, topSub: "मुफ़्त प्लान · 2 मिनट में सेटअप · हर प्रोडक्ट पेज, Google Merchant Center और आपके विज्ञापन जाँचता है।", btn: "Shopify में जोड़ें, मुफ़्त",
+      gate: function (k) { return k === 1 ? "1 और समस्या + इसे कैसे ठीक करें" : k + " और समस्याएँ + हर एक को कैसे ठीक करें"; }, gateSub: "हम पूरी रिपोर्ट और 2 छोटे सुझाव ईमेल करेंगे। कभी भी सदस्यता रद्द करें।", gateBtn: "दिखाएँ",
+      bar: function (n) { return "सभी " + n + " समस्याएँ और हर एक का हल देखें"; }, mailNote: "हर समस्या के हल और 2 छोटे सुझावों के साथ। कभी भी सदस्यता रद्द करें।" }
+  }[LANG];
+  (function () {
+    var css = document.createElement("style");
+    css.textContent = ".ml-cktop{display:flex;flex-direction:column;gap:10px;background:#3D55E0;color:#fff;border-radius:18px;padding:18px 20px}" +
+      ".ml-cktop b{font-family:var(--display);font-size:19px;line-height:1.25}.ml-cktop span{font-size:14px;opacity:.92}" +
+      ".ml-cktop a{align-self:flex-start;background:#fff;color:#3D55E0;border-radius:999px;padding:13px 22px;font-family:var(--display);font-weight:900;text-decoration:none}" +
+      ".ml-ckgate{position:relative;display:flex;flex-direction:column;gap:14px}.ml-ckgate.locked .ck-issue{filter:blur(5px);user-select:none;pointer-events:none}" +
+      ".ml-ckover{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:16px;background:rgba(255,255,255,.75);border-radius:16px}" +
+      ".ml-ckover b{font-family:var(--display);font-size:17px}.ml-ckover form{display:flex;gap:8px;flex-wrap:wrap}" +
+      ".ml-ckover input{flex:1 1 160px;min-width:0;border:2px solid #D5DAF0;border-radius:999px;padding:12px 16px;font-size:16px}" +
+      ".ml-ckover button{background:#3D55E0;color:#fff;border:0;border-radius:999px;padding:12px 18px;font-weight:800;font-size:15px;cursor:pointer}" +
+      ".ml-ckbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid #E3E6F2;box-shadow:0 -6px 20px rgba(0,0,0,.08);padding:10px 14px;display:flex;align-items:center;gap:10px}" +
+      ".ml-ckbar span{flex:1;font-size:13px;font-weight:700;line-height:1.25}.ml-ckbar a{background:#3D55E0;color:#fff;border-radius:999px;padding:11px 16px;font-weight:900;font-size:14px;text-decoration:none;white-space:nowrap}" +
+      "body.ml-hasbar .ml-top{bottom:84px}@media (min-width:900px){.ml-ckbar{display:none}body.ml-hasbar .ml-top{bottom:22px}}";
+    document.head.appendChild(css);
+  })();
+  function installUrl(where) {
+    var a = document.querySelector(".ck-cta a[data-install]");
+    var href = a ? a.getAttribute("href") : "https://apps.shopify.com/merchlight-store-health-check?utm_source=merchlight.com&utm_medium=free_check&utm_campaign=result";
+    return href.replace(/utm_campaign=[^&]*/, "utm_campaign=" + where);
+  }
+  function installLink(cls, where, text) {
+    var a = el("a", cls, text);
+    a.href = installUrl(where); a.target = "_blank"; a.rel = "noopener";
+    a.addEventListener("click", function () { track("install_click", { store: lastDomain, where: where }, "AddToCart"); });
+    return a;
+  }
+  function decorate(r) {
+    ["ml-ck-top", "ml-ck-bar"].forEach(function (id) { var old = $(id); if (old) old.parentNode.removeChild(old); });
+    var total = r.top.length + (r.lockedTotal || 0);
+    var top = el("div", "ml-cktop"); top.id = "ml-ck-top";
+    top.appendChild(el("b", "", UP.top(total)));
+    top.appendChild(el("span", "", UP.topSub));
+    top.appendChild(installLink("", "result_top", UP.btn));
+    document.querySelector("#ck-result .ck-score").insertAdjacentElement("afterend", top);
+    var bar = el("div", "ml-ckbar"); bar.id = "ml-ck-bar";
+    bar.appendChild(el("span", "", UP.bar(total)));
+    bar.appendChild(installLink("", "result_bar", UP.btn));
+    document.body.appendChild(bar);
+    document.body.classList.add("ml-hasbar");
+    var note = document.querySelector("#ck-mail small"); if (note) note.textContent = UP.mailNote;
+    var cards = Array.prototype.slice.call($("ck-issues").children);
+    if (cards.length < 2 || emailed) { $("ck-mail").hidden = emailed || cards.length >= 2 ? true : false; return; }
+    var gate = el("div", "ml-ckgate locked");
+    cards.slice(1).forEach(function (c) { gate.appendChild(c); });
+    var over = el("div", "ml-ckover");
+    over.appendChild(el("b", "", UP.gate(cards.length - 1)));
+    over.appendChild(el("span", "", UP.gateSub)).style.fontSize = "13px";
+    var f = el("form"); f.noValidate = true;
+    var inp = el("input"); inp.type = "email"; inp.autocomplete = "email"; inp.placeholder = "you@yourstore.com"; inp.required = true;
+    var b = el("button", "", UP.gateBtn); b.type = "submit";
+    f.appendChild(inp); f.appendChild(b); over.appendChild(f); gate.appendChild(over);
+    $("ck-issues").appendChild(gate);
+    $("ck-mail").hidden = true;
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var email = inp.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { inp.focus(); b.textContent = TEXT.checkEmail; return; }
+      b.disabled = true; b.textContent = TEXT.sending;
+      post({ intent: "email", id: lastId, email: email, lang: LANG })
+        .then(function (res) {
+          if (res && res.ok) {
+            emailed = true;
+            gate.classList.remove("locked"); over.parentNode.removeChild(over);
+            track("generate_lead", { store: lastDomain, where: "gate" }, "CompleteRegistration");
+          } else { b.disabled = false; b.textContent = (res && res.message) || TEXT.retry; }
+        })
+        .catch(function () { b.disabled = false; b.textContent = TEXT.retry; });
+    });
+  }
+  var emailed = false;
+
   // ---- Result ----
   function speedLine(text) {
     var line = $("ck-speedline");
@@ -324,10 +423,11 @@
       locked.hidden = false;
     } else locked.hidden = true;
     speedLine(r.speedPending ? TEXT.speedPending : update ? TEXT.speedDone : "");
-    if (update) return;
+    if (update) { decorate(r); return; }
     $("ck-mail").hidden = false;
     $("ck-mail-go").disabled = false;
     $("ck-mail-go").textContent = TEXT.send;
+    decorate(r);
     result.hidden = false;
     steps.hidden = true;
     result.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
@@ -388,6 +488,9 @@
     e.preventDefault();
     result.hidden = true;
     steps.hidden = false;
+    emailed = false;
+    var bar = $("ml-ck-bar"); if (bar) bar.parentNode.removeChild(bar);
+    document.body.classList.remove("ml-hasbar");
     input.value = "";
     window.scrollTo({ top: 0 });
     input.focus();
