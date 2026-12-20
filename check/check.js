@@ -348,33 +348,138 @@
     a.addEventListener("click", function () { track("install_click", { store: lastDomain, where: where }, "AddToCart"); });
     return a;
   }
+  // ---- Report: one list, 1st problem open, the rest locked (real titles), one box to unlock ----
+  var RP = {
+    en: { title: "Your store report", prog: function (u, n) { return u + " of " + n + " unlocked"; }, notChecked: "Not checked from outside",
+      nc: function (p) { return ["Every product page (we read " + p + ")", "Google Merchant Center", "Your Google & Meta ads", "Stock and orders"]; },
+      unlock: "Unlock your full report, free", unlockSub: "Where each problem is and how to fix it, plus everything we can't check from outside.",
+      or: "or", mailBtn: "Email me the report", phoneTitle: "Get your full report", phoneSub: "We'll email it so you can open it on your computer.", send: "Send it",
+      note: "Free plan · 2-minute setup · reads your store, never changes it", sent: "Sent. Your first problems are unlocked; install free to see everything.",
+      bar: function (u, n) { return u + " of " + n + " problems unlocked"; }, barBtn: "Unlock all" },
+    es: { title: "El informe de tu tienda", prog: function (u, n) { return u + " de " + n + " desbloqueados"; }, notChecked: "No revisado desde fuera",
+      nc: function (p) { return ["Todas las páginas de producto (leímos " + p + ")", "Google Merchant Center", "Tus anuncios de Google y Meta", "Stock y pedidos"]; },
+      unlock: "Desbloquea tu informe completo, gratis", unlockSub: "Dónde está cada problema y cómo arreglarlo, y todo lo que no podemos revisar desde fuera.",
+      or: "o", mailBtn: "Envíame el informe", phoneTitle: "Recibe tu informe completo", phoneSub: "Te lo enviamos por email para abrirlo en tu ordenador.", send: "Enviar",
+      note: "Plan gratis · configuración en 2 minutos · lee tu tienda, nunca la cambia", sent: "Enviado. Tus primeros problemas están desbloqueados; instala gratis para verlo todo.",
+      bar: function (u, n) { return u + " de " + n + " problemas desbloqueados"; }, barBtn: "Desbloquear" },
+    "pt-BR": { title: "O relatório da sua loja", prog: function (u, n) { return u + " de " + n + " desbloqueados"; }, notChecked: "Não verificado de fora",
+      nc: function (p) { return ["Todas as páginas de produto (lemos " + p + ")", "Google Merchant Center", "Seus anúncios do Google e da Meta", "Estoque e pedidos"]; },
+      unlock: "Desbloqueie seu relatório completo, grátis", unlockSub: "Onde está cada problema e como corrigir, e tudo o que não conseguimos verificar de fora.",
+      or: "ou", mailBtn: "Me envie o relatório", phoneTitle: "Receba seu relatório completo", phoneSub: "Enviamos por email para você abrir no computador.", send: "Enviar",
+      note: "Plano grátis · configuração em 2 minutos · lê sua loja, nunca a altera", sent: "Enviado. Os primeiros problemas estão desbloqueados; instale grátis para ver tudo.",
+      bar: function (u, n) { return u + " de " + n + " problemas desbloqueados"; }, barBtn: "Desbloquear" },
+    "pt-PT": { title: "O relatório da tua loja", prog: function (u, n) { return u + " de " + n + " desbloqueados"; }, notChecked: "Não verificado de fora",
+      nc: function (p) { return ["Todas as páginas de produto (lemos " + p + ")", "Google Merchant Center", "Os teus anúncios Google e Meta", "Stock e encomendas"]; },
+      unlock: "Desbloqueia o teu relatório completo, grátis", unlockSub: "Onde está cada problema e como o corrigir, e tudo o que não conseguimos verificar de fora.",
+      or: "ou", mailBtn: "Envia-me o relatório", phoneTitle: "Recebe o teu relatório completo", phoneSub: "Enviamos por email para o abrires no computador.", send: "Enviar",
+      note: "Plano grátis · configuração em 2 minutos · lê a tua loja, nunca a altera", sent: "Enviado. Os primeiros problemas estão desbloqueados; instala grátis para veres tudo.",
+      bar: function (u, n) { return u + " de " + n + " problemas desbloqueados"; }, barBtn: "Desbloquear" },
+    fr: { title: "Le rapport de votre boutique", prog: function (u, n) { return u + " sur " + n + " débloqués"; }, notChecked: "Non vérifié de l'extérieur",
+      nc: function (p) { return ["Toutes les fiches produit (on en a lu " + p + ")", "Google Merchant Center", "Vos pubs Google et Meta", "Stock et commandes"]; },
+      unlock: "Débloquez votre rapport complet, gratuit", unlockSub: "Où se trouve chaque problème et comment le corriger, plus tout ce qu'on ne peut pas vérifier de l'extérieur.",
+      or: "ou", mailBtn: "M'envoyer le rapport", phoneTitle: "Recevez votre rapport complet", phoneSub: "On vous l'envoie par email pour l'ouvrir sur votre ordinateur.", send: "Envoyer",
+      note: "Offre gratuite · installation en 2 minutes · lit votre boutique, ne la modifie jamais", sent: "Envoyé. Vos premiers problèmes sont débloqués ; installez gratuitement pour tout voir.",
+      bar: function (u, n) { return u + " sur " + n + " problèmes débloqués"; }, barBtn: "Tout débloquer" },
+    de: { title: "Dein Shop-Bericht", prog: function (u, n) { return u + " von " + n + " freigeschaltet"; }, notChecked: "Von außen nicht geprüft",
+      nc: function (p) { return ["Jede Produktseite (wir haben " + p + " gelesen)", "Google Merchant Center", "Deine Google- und Meta-Anzeigen", "Bestand und Bestellungen"]; },
+      unlock: "Schalte deinen vollen Bericht frei, kostenlos", unlockSub: "Wo jedes Problem steckt und wie du es behebst, plus alles, was wir von außen nicht prüfen können.",
+      or: "oder", mailBtn: "Bericht per E-Mail", phoneTitle: "Hol dir deinen vollen Bericht", phoneSub: "Wir mailen ihn dir, damit du ihn am Computer öffnen kannst.", send: "Senden",
+      note: "Kostenloser Plan · Einrichtung in 2 Minuten · liest deinen Shop, ändert nie etwas", sent: "Gesendet. Deine ersten Probleme sind freigeschaltet; installiere kostenlos, um alles zu sehen.",
+      bar: function (u, n) { return u + " von " + n + " Problemen freigeschaltet"; }, barBtn: "Alle freischalten" },
+    sv: { title: "Din butiksrapport", prog: function (u, n) { return u + " av " + n + " upplåsta"; }, notChecked: "Inte kontrollerat utifrån",
+      nc: function (p) { return ["Varje produktsida (vi läste " + p + ")", "Google Merchant Center", "Dina Google- och Meta-annonser", "Lager och beställningar"]; },
+      unlock: "Lås upp hela rapporten, gratis", unlockSub: "Var varje problem finns och hur du åtgärdar det, plus allt vi inte kan kontrollera utifrån.",
+      or: "eller", mailBtn: "Mejla mig rapporten", phoneTitle: "Få hela rapporten", phoneSub: "Vi mejlar den så att du kan öppna den på datorn.", send: "Skicka",
+      note: "Gratisplan · igång på 2 minuter · läser din butik, ändrar aldrig något", sent: "Skickat. Dina första problem är upplåsta; installera gratis för att se allt.",
+      bar: function (u, n) { return u + " av " + n + " problem upplåsta"; }, barBtn: "Lås upp allt" },
+    hi: { title: "आपके स्टोर की रिपोर्ट", prog: function (u, n) { return n + " में से " + u + " अनलॉक"; }, notChecked: "बाहर से नहीं जाँचा गया",
+      nc: function (p) { return ["हर प्रोडक्ट पेज (हमने " + p + " पढ़े)", "Google Merchant Center", "आपके Google और Meta विज्ञापन", "स्टॉक और ऑर्डर"]; },
+      unlock: "अपनी पूरी रिपोर्ट अनलॉक करें, मुफ़्त", unlockSub: "हर समस्या कहाँ है और उसे कैसे ठीक करें, साथ ही वह सब जो हम बाहर से नहीं जाँच सकते।",
+      or: "या", mailBtn: "रिपोर्ट ईमेल करें", phoneTitle: "अपनी पूरी रिपोर्ट पाएँ", phoneSub: "हम इसे ईमेल करेंगे ताकि आप इसे कंप्यूटर पर खोल सकें।", send: "भेजें",
+      note: "मुफ़्त प्लान · 2 मिनट में सेटअप · आपका स्टोर पढ़ता है, कभी बदलता नहीं", sent: "भेज दिया। आपकी पहली समस्याएँ अनलॉक हो गईं; सब देखने के लिए मुफ़्त इंस्टॉल करें।",
+      bar: function (u, n) { return n + " में से " + u + " समस्याएँ अनलॉक"; }, barBtn: "सब अनलॉक करें" }
+  }[LANG] || null;
+  (function () {
+    var css = document.createElement("style");
+    css.textContent =
+      ".ml-rep{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden}" +
+      ".ml-rh{padding:18px 20px 14px;border-bottom:1px solid var(--line)}.ml-rh b{font-family:var(--display);font-weight:900;font-size:19px;color:var(--night)}" +
+      ".ml-prog{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:13px;font-weight:700;color:var(--muted)}" +
+      ".ml-bar{flex:1;height:8px;border-radius:99px;background:#EEF1FF;overflow:hidden}.ml-bar i{display:block;height:100%;background:var(--indigo);border-radius:99px;transition:width .5s}" +
+      ".ml-it{display:flex;gap:12px;padding:14px 20px;border-bottom:1px solid #F0F1F6;align-items:flex-start}.ml-it>div{min-width:0;flex:1}" +
+      ".ml-it .t{font-family:var(--display);font-weight:800;font-size:15px;color:var(--night);display:block}" +
+      ".ml-it .x{display:block;font-size:13.5px;color:var(--muted);margin-top:3px;line-height:1.45}" +
+      ".ml-it.lk .x{filter:blur(4.5px);user-select:none;pointer-events:none}" +
+      ".ml-sk{display:block;height:9px;border-radius:9px;background:#E7EAF3;margin-top:8px;width:78%}.ml-sk+.ml-sk{width:52%;margin-top:6px}" +
+      ".ml-lock{display:inline-block;width:11px;height:13px;margin-right:7px;vertical-align:-1px;background:url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"%2355607E\" stroke-width=\"2.6\" stroke-linecap=\"round\"><rect x=\"4\" y=\"11\" width=\"16\" height=\"11\" rx=\"2\"/><path d=\"M8 11V7a4 4 0 0 1 8 0v4\"/></svg>') no-repeat center/contain}" +
+      ".ml-nc{padding:12px 20px 14px;border-bottom:1px solid #F0F1F6;background:#FAFBFE}.ml-nc b{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-family:var(--display)}" +
+      ".ml-nc ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.ml-nc li{background:#fff;border:1px dashed #C9D0E6;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;color:var(--ink)}" +
+      ".ml-un{position:relative;overflow:hidden;padding:22px 20px 20px;background:linear-gradient(180deg,#F7F8FF,#fff);scroll-margin-top:20px}" +
+      ".ml-un:before{content:\"\";position:absolute;right:-60px;top:-80px;width:300px;height:240px;background:radial-gradient(closest-side,rgba(255,217,120,.5),rgba(255,217,120,0));pointer-events:none}" +
+      ".ml-un h3{position:relative;font-family:var(--display);font-weight:900;font-size:20px;color:var(--night);margin:0 0 4px}.ml-un p{position:relative;margin:0 0 14px;font-size:14px;color:var(--muted)}" +
+      ".ml-btns{position:relative;display:flex;gap:10px;flex-wrap:wrap;align-items:center}" +
+      ".ml-pri{background:var(--indigo);color:#fff;font-family:var(--display);font-weight:900;border-radius:999px;padding:13px 20px;font-size:15px;text-decoration:none;text-align:center}" +
+      ".ml-sec{background:#fff;color:var(--indigo);border:2px solid var(--line);font-family:var(--display);font-weight:900;border-radius:999px;padding:12px 20px;font-size:15px;text-decoration:none;text-align:center}" +
+      ".ml-or{font-size:12px;color:var(--muted);font-weight:700}" +
+      ".ml-em{display:flex;flex:1 1 300px;min-width:0;background:#fff;border:2px solid var(--line);border-radius:999px;padding:4px 4px 4px 14px;align-items:center;gap:6px}" +
+      ".ml-em:focus-within{border-color:var(--indigo)}.ml-em input{flex:1;min-width:0;border:0;outline:0;font-size:16px;font-family:var(--body);background:transparent;padding:8px 0}" +
+      ".ml-em button{background:var(--night);color:#fff;border:0;border-radius:999px;padding:10px 14px;font-size:13.5px;font-weight:800;font-family:var(--display);cursor:pointer;white-space:nowrap}" +
+      ".ml-okl{position:relative;font-size:12px;color:var(--muted);margin-top:10px}.ml-sent{position:relative;font-size:14px;font-weight:700;color:#067647;margin-top:10px}" +
+      ".ml-ckbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid #E3E6F2;box-shadow:0 -6px 20px rgba(0,0,0,.08);padding:10px 14px;display:flex;align-items:center;gap:10px}" +
+      ".ml-ckbar span{flex:1;font-size:13px;font-weight:800;line-height:1.25;color:var(--night)}.ml-ckbar a{background:#3D55E0;color:#fff;border-radius:999px;padding:11px 16px;font-weight:900;font-size:14px;text-decoration:none;white-space:nowrap}" +
+      "body.ml-hasbar .ml-top{bottom:84px}@media (min-width:900px){.ml-ckbar{display:none}body.ml-hasbar .ml-top{bottom:22px}.ck-consent{left:16px;right:auto;margin:0;max-width:420px}}" +
+      "@media (max-width:700px){.ml-it,.ml-rh,.ml-nc,.ml-un{padding-left:14px;padding-right:14px}.ml-em{flex-basis:100%}.ml-btns .ml-sec,.ml-btns .ml-pri{width:100%;box-sizing:border-box}.ml-btns .ml-or{width:100%;text-align:center}}";
+    document.head.appendChild(css);
+  })();
+  var lastReport = null;
+  function isPhone() { return window.matchMedia && window.matchMedia("(max-width: 700px)").matches; }
   function decorate(r) {
-    ["ml-ck-top", "ml-ck-bar"].forEach(function (id) { var old = $(id); if (old) old.parentNode.removeChild(old); });
-    var total = r.top.length + (r.lockedTotal || 0);
-    var top = el("div", "ml-cktop"); top.id = "ml-ck-top";
-    top.appendChild(el("b", "", UP.top(total)));
-    top.appendChild(el("span", "", UP.topSub));
-    top.appendChild(installLink("", "result_top", UP.btn));
-    document.querySelector("#ck-result .ck-score").insertAdjacentElement("afterend", top);
-    var bar = el("div", "ml-ckbar"); bar.id = "ml-ck-bar";
-    bar.appendChild(el("span", "", UP.bar(total)));
-    bar.appendChild(installLink("", "result_bar", UP.btn));
-    document.body.appendChild(bar);
-    document.body.classList.add("ml-hasbar");
-    var note = document.querySelector("#ck-mail small"); if (note) note.textContent = UP.mailNote;
-    var cards = Array.prototype.slice.call($("ck-issues").children);
-    if (cards.length < 2 || emailed) { $("ck-mail").hidden = emailed || cards.length >= 2 ? true : false; return; }
-    var gate = el("div", "ml-ckgate locked");
-    cards.slice(1).forEach(function (c) { gate.appendChild(c); });
-    var over = el("div", "ml-ckover");
-    over.appendChild(el("b", "", UP.gate(cards.length - 1)));
-    over.appendChild(el("span", "", UP.gateSub)).style.fontSize = "13px";
-    var f = el("form"); f.noValidate = true;
-    var inp = el("input"); inp.type = "email"; inp.autocomplete = "email"; inp.placeholder = "you@yourstore.com"; inp.required = true;
-    var b = el("button", "", UP.gateBtn); b.type = "submit";
-    f.appendChild(inp); f.appendChild(b); over.appendChild(f); gate.appendChild(over);
-    $("ck-issues").appendChild(gate);
-    $("ck-mail").hidden = true;
+    lastReport = r;
+    ["ml-rep", "ml-ck-bar", "ml-ck-top"].forEach(function (id) { var old = $(id); if (old) old.parentNode.removeChild(old); });
+    // The old blocks stay in the page (the install link is read from .ck-cta) but are hidden.
+    ["ck-fix-title", "ck-issues", "ck-locked", "ck-mail"].forEach(function (id) { if ($(id)) $(id).hidden = true; });
+    var cta = document.querySelector("#ck-result .ck-cta"); if (cta) cta.style.display = "none";
+    var items = r.top.map(function (i) { return { t: i, open: true }; })
+      .concat((r.lockedItems || []).map(function (i) { return { t: i, open: false }; }));
+    var n = items.length;
+    if (!n || !RP) return;
+    var unlocked = emailed ? r.top.length : 1;
+    $("ck-headline").textContent = TEXT.found(n);
+    var rep = el("div", "ml-rep"); rep.id = "ml-rep";
+    var rh = el("div", "ml-rh"); rh.appendChild(el("b", "", RP.title));
+    var pr = el("div", "ml-prog"); var bar = el("div", "ml-bar"); var fill = el("i"); fill.style.width = Math.max(6, Math.round(unlocked / n * 100)) + "%";
+    bar.appendChild(fill); pr.appendChild(bar); pr.appendChild(el("span", "", RP.prog(unlocked, n))); rh.appendChild(pr); rep.appendChild(rh);
+    items.forEach(function (it, k) {
+      var open = k < unlocked;
+      var row = el("div", "ml-it" + (open ? "" : " lk"));
+      row.appendChild(el("span", "ck-tag " + it.t.severity, SEVERITY_LABEL[it.t.severity] || TEXT.issue));
+      var body = el("div");
+      var t = el("span", "t"); if (!open) t.appendChild(el("span", "ml-lock")); t.appendChild(document.createTextNode(it.t.title)); body.appendChild(t);
+      if (open) body.appendChild(el("span", "x", it.t.detail));
+      else if (it.t.detail) { var x = el("span", "x", it.t.detail); x.setAttribute("aria-hidden", "true"); body.appendChild(x); }
+      else { body.appendChild(el("span", "ml-sk")); body.appendChild(el("span", "ml-sk")); }
+      row.appendChild(body); rep.appendChild(row);
+    });
+    var nc = el("div", "ml-nc"); nc.appendChild(el("b", "", RP.notChecked)); var ul = el("ul");
+    RP.nc(r.checkedProducts || 50).forEach(function (txt) { var li = el("li"); li.appendChild(el("span", "ml-lock")); li.appendChild(document.createTextNode(txt)); ul.appendChild(li); });
+    nc.appendChild(ul); rep.appendChild(nc);
+    var phone = isPhone();
+    var un = el("div", "ml-un"); un.id = "ml-unlock";
+    un.appendChild(el("h3", "", phone ? RP.phoneTitle : RP.unlock));
+    un.appendChild(el("p", "", phone ? RP.phoneSub : RP.unlockSub));
+    var btns = el("div", "ml-btns");
+    var f = el("form", "ml-em"); f.noValidate = true;
+    var inp = el("input"); inp.type = "email"; inp.autocomplete = "email"; inp.placeholder = "you@yourstore.com"; inp.required = true; inp.setAttribute("aria-label", "Email");
+    var b = el("button", "", phone ? RP.send : RP.mailBtn); b.type = "submit";
+    f.appendChild(inp); f.appendChild(b);
+    var inst = installLink(phone ? "ml-sec" : "ml-pri", "result_unlock", UP.btn);
+    if (phone) { btns.appendChild(f); btns.appendChild(el("span", "ml-or", RP.or)); btns.appendChild(inst); }
+    else { btns.appendChild(inst); btns.appendChild(el("span", "ml-or", RP.or)); btns.appendChild(f); }
+    if (emailed) { f.style.display = "none"; Array.prototype.forEach.call(btns.querySelectorAll(".ml-or"), function (o) { o.style.display = "none"; }); }
+    un.appendChild(btns);
+    un.appendChild(el("div", emailed ? "ml-sent" : "ml-okl", emailed ? RP.sent : RP.note));
+    rep.appendChild(un);
+    document.querySelector("#ck-result .ck-score").insertAdjacentElement("afterend", rep);
     f.addEventListener("submit", function (e) {
       e.preventDefault();
       var email = inp.value.trim();
@@ -384,12 +489,19 @@
         .then(function (res) {
           if (res && res.ok) {
             emailed = true;
-            gate.classList.remove("locked"); over.parentNode.removeChild(over);
-            track("generate_lead", { store: lastDomain, where: "gate" }, "CompleteRegistration");
+            track("generate_lead", { store: lastDomain, where: "unlock" }, "CompleteRegistration");
+            decorate(lastReport);
           } else { b.disabled = false; b.textContent = (res && res.message) || TEXT.retry; }
         })
         .catch(function () { b.disabled = false; b.textContent = TEXT.retry; });
     });
+    var sb = el("div", "ml-ckbar"); sb.id = "ml-ck-bar";
+    sb.appendChild(el("span", "", RP.bar(unlocked, n)));
+    var go2 = el("a", "", RP.barBtn); go2.href = "#ml-unlock";
+    go2.addEventListener("click", function (e) { e.preventDefault(); un.scrollIntoView({ behavior: "smooth", block: "start" }); setTimeout(function () { if (!emailed) inp.focus(); }, 500); });
+    sb.appendChild(go2);
+    document.body.appendChild(sb);
+    document.body.classList.add("ml-hasbar");
   }
   var emailed = false;
 
@@ -496,6 +608,7 @@
 
   $("ck-again").addEventListener("click", function (e) {
     e.preventDefault();
+    var rp = $("ml-rep"); if (rp) rp.parentNode.removeChild(rp);
     result.hidden = true;
     steps.hidden = false;
     emailed = false;
