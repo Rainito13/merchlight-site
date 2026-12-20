@@ -330,8 +330,18 @@
   function installUrl(where) {
     var a = document.querySelector(".ck-cta a[data-install]");
     var href = a ? a.getAttribute("href") : "https://apps.shopify.com/merchlight-store-health-check?utm_source=merchlight.com&utm_medium=free_check&utm_campaign=result";
-    return href.replace(/utm_campaign=[^&]*/, "utm_campaign=" + where);
+    href = href.replace(/utm_campaign=[^&]*/, "utm_campaign=" + where);
+    // Ponte para o pixel da página da App Store: só com cookies aceites, leva o clique do anúncio (fbclid)
+    // para a Meta ligar a instalação ao anúncio que trouxe a pessoa.
+    if (CLICK.fbclid && readConsent() === "yes" && href.indexOf("fbclid=") < 0) href += (href.indexOf("?") < 0 ? "?" : "&") + "fbclid=" + encodeURIComponent(CLICK.fbclid);
+    return href;
   }
+  // Os links de instalação são criados antes da resposta aos cookies: acrescenta o clique no momento do clique.
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("a[href*='apps.shopify.com']") : null;
+    if (!a || !CLICK.fbclid || readConsent() !== "yes" || a.href.indexOf("fbclid=") >= 0) return;
+    a.href += (a.href.indexOf("?") < 0 ? "?" : "&") + "fbclid=" + encodeURIComponent(CLICK.fbclid);
+  }, true);
   function installLink(cls, where, text) {
     var a = el("a", cls, text);
     a.href = installUrl(where); a.target = "_blank"; a.rel = "noopener";
