@@ -1,5 +1,5 @@
 // MerchLight — free store check (merchlight.com/check, merchlight.com/es/check).
-// Calls the app's public endpoint; Google and Meta tags load only if the visitor allows cookies.
+// Calls the app's public endpoint. Cookies: opt-in in the UK/EU, notice with opt-out elsewhere (see Consent).
 (function () {
   "use strict";
   var API = "https://app.merchlight.com/api/public-check";
@@ -151,53 +151,106 @@
   var lastId = null, lastDomain = null, lastFocus = null;
 
   // ---- Consent and tracking ----
-  var tracking = false;
+  // UK, EU/EEA and Swiss visitors (by the browser's time zone): nothing that stores cookies runs until they
+  // press "Allow". Google still gets cookieless pings (consent mode) so it can model conversions.
+  // Everywhere else: Google and Meta load straight away with a notice, and "No thanks" turns them off.
+  var OPTIN = (function () {
+    var tz = "";
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+    if (!tz) return true;
+    if (tz.indexOf("Europe/") === 0) return true;
+    return /^(Atlantic\/(Canary|Madeira|Azores|Reykjavik|Faroe|Faeroe)|Arctic\/Longyearbyen|Asia\/(Nicosia|Famagusta)|GB|Eire|Iceland|Portugal|Poland)$/.test(tz);
+  })();
+  var NOTICE = {
+    en: ["We use cookies from Google and Meta to measure which ads bring people here. The check works the same either way.", "No thanks", "OK"],
+    es: ["Usamos cookies de Google y Meta para medir qué anuncios traen gente aquí. El diagnóstico funciona igual en ambos casos.", "No, gracias", "OK"],
+    "pt-BR": ["Usamos cookies do Google e da Meta para medir quais anúncios trazem pessoas aqui. O diagnóstico funciona igual de qualquer forma.", "Não, obrigado", "OK"],
+    "pt-PT": ["Usamos cookies da Google e da Meta para medir que anúncios trazem pessoas até aqui. O diagnóstico funciona igual de qualquer forma.", "Não, obrigado", "OK"],
+    fr: ["Nous utilisons des cookies de Google et Meta pour mesurer quelles publicités amènent des visiteurs ici. Le diagnostic fonctionne de la même façon dans tous les cas.", "Non merci", "OK"],
+    de: ["Wir nutzen Cookies von Google und Meta, um zu messen, welche Anzeigen Besucher hierher bringen. Der Check funktioniert in jedem Fall gleich.", "Nein, danke", "OK"],
+    sv: ["Vi använder cookies från Google och Meta för att mäta vilka annonser som leder hit. Kollen fungerar likadant oavsett.", "Nej tack", "OK"],
+    hi: ["हम Google और Meta की कुकीज़ से मापते हैं कि कौन से विज्ञापन लोगों को यहां लाते हैं। जांच दोनों तरह से एक जैसी काम करती है।", "नहीं, धन्यवाद", "ठीक है"]
+  };
   function readConsent() { try { return localStorage.getItem(CONSENT_KEY); } catch (e) { return null; } }
   function saveConsent(v) { try { localStorage.setItem(CONSENT_KEY, v); } catch (e) {} }
-  function loadTags() {
-    if (tracking) return;
-    tracking = true;
+  function granted() { var c = readConsent(); return c === "yes" || (!OPTIN && c !== "no"); }
+  function consentState(on) {
+    var v = on ? "granted" : "denied";
+    return { ad_storage: v, analytics_storage: v, ad_user_data: v, ad_personalization: v };
+  }
+  // Google: always loaded, with consent mode. Denied = no cookies, only anonymous pings.
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag("consent", "default", consentState(granted()));
+  window.gtag("set", "ads_data_redaction", true);
+  window.gtag("set", "url_passthrough", true);
+  (function () {
     var g = document.createElement("script");
     g.async = true;
     g.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
     document.head.appendChild(g);
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag("js", new Date());
     window.gtag("config", GA_ID);
+  })();
+  // Meta: only with consent (or outside the UK/EU unless the visitor said no).
+  var tracking = false;
+  function loadTags() {
+    if (tracking) return;
+    tracking = true;
+    window.gtag("consent", "update", consentState(true));
     /* Meta pixel */
     !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
     window.fbq("init", PIXEL_ID);
     window.fbq("track", "PageView");
   }
-  // Events before the visitor answers the cookie question wait here; "Allow" sends them, "No" drops them.
+  // Meta events before the visitor answers wait here; "Allow" sends them, "No" drops them.
   var queued = [];
   function track(gaEvent, params, fbEvent, eventId) {
-    if (!tracking) { if (readConsent() !== "no" && queued.length < 20) queued.push([gaEvent, params, fbEvent, eventId]); return; }
     try { window.gtag("event", gaEvent, params || {}); } catch (e) {}
+    if (!tracking) { if (readConsent() !== "no" && queued.length < 20) queued.push([null, params, fbEvent, eventId, gaEvent]); return; }
     var opts = eventId ? { eventID: eventId } : undefined;
     try { if (fbEvent) window.fbq("track", fbEvent, params || {}, opts); else window.fbq("trackCustom", gaEvent, params || {}, opts); } catch (e) {}
+  }
+  function flushQueue() {
+    var q = queued; queued = [];
+    q.forEach(function (e) {
+      var opts = e[3] ? { eventID: e[3] } : undefined;
+      try { if (e[2]) window.fbq("track", e[2], e[1] || {}, opts); else window.fbq("trackCustom", e[4], e[1] || {}, opts); } catch (x) {}
+    });
   }
   // Same check counted on the server too (Meta merges it with the pixel event by its id). Only with consent.
   var leadSent = {};
   function sendLead(id) {
-    if (!id || leadSent[id] || readConsent() !== "yes") return;
+    if (!id || leadSent[id] || !granted()) return;
     leadSent[id] = true;
     var body = { intent: "consent", id: id, lang: LANG, page: location.href.split("?")[0] };
     if (CLICK.fbclid) { body.fbclid = CLICK.fbclid; body.fbclidAt = CLICK.fbclidAt; }
     try { post(body).catch(function () {}); } catch (e) {}
   }
+  if (!OPTIN) {
+    var nt = NOTICE[LANG] || NOTICE.en, box = $("ck-consent"), para = box && box.querySelector("p");
+    if (para) {
+      var more = para.querySelector("a");
+      para.textContent = nt[0] + " ";
+      if (more) para.appendChild(more);
+    }
+    $("ck-no").textContent = nt[1];
+    $("ck-yes").textContent = nt[2];
+  }
   // The cookie question waits until the visitor has seen their result: on phones the banner used to
   // cover the "Check my store" button (and the box itself once the keyboard opened).
-  var consent = readConsent();
-  if (consent === "yes") loadTags();
+  if (granted()) loadTags();
   function askConsent() { if (readConsent() !== "yes" && readConsent() !== "no") $("ck-consent").classList.add("open"); }
   $("ck-yes").addEventListener("click", function () {
     saveConsent("yes"); $("ck-consent").classList.remove("open"); loadTags();
-    var q = queued; queued = []; q.forEach(function (e) { track(e[0], e[1], e[2], e[3]); });
+    flushQueue();
     sendLead(lastId);
   });
-  $("ck-no").addEventListener("click", function () { saveConsent("no"); queued = []; $("ck-consent").classList.remove("open"); });
+  $("ck-no").addEventListener("click", function () {
+    saveConsent("no"); queued = []; $("ck-consent").classList.remove("open");
+    window.gtag("consent", "update", consentState(false));
+    if (tracking && window.fbq) { try { window.fbq("consent", "revoke"); } catch (e) {} }
+  });
 
   // ---- Language hint: offer the page in the browser's language (never switches by itself) ----
   (function () {
@@ -333,13 +386,13 @@
     href = href.replace(/utm_campaign=[^&]*/, "utm_campaign=" + where);
     // Ponte para o pixel da página da App Store: só com cookies aceites, leva o clique do anúncio (fbclid)
     // para a Meta ligar a instalação ao anúncio que trouxe a pessoa.
-    if (CLICK.fbclid && readConsent() === "yes" && href.indexOf("fbclid=") < 0) href += (href.indexOf("?") < 0 ? "?" : "&") + "fbclid=" + encodeURIComponent(CLICK.fbclid);
+    if (CLICK.fbclid && granted() && href.indexOf("fbclid=") < 0) href += (href.indexOf("?") < 0 ? "?" : "&") + "fbclid=" + encodeURIComponent(CLICK.fbclid);
     return href;
   }
   // Os links de instalação são criados antes da resposta aos cookies: acrescenta o clique no momento do clique.
   document.addEventListener("click", function (e) {
     var a = e.target && e.target.closest ? e.target.closest("a[href*='apps.shopify.com']") : null;
-    if (!a || !CLICK.fbclid || readConsent() !== "yes" || a.href.indexOf("fbclid=") >= 0) return;
+    if (!a || !CLICK.fbclid || !granted() || a.href.indexOf("fbclid=") >= 0) return;
     a.href += (a.href.indexOf("?") < 0 ? "?" : "&") + "fbclid=" + encodeURIComponent(CLICK.fbclid);
   }, true);
   function installLink(cls, where, text) {
