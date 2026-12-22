@@ -398,7 +398,11 @@
   function installLink(cls, where, text) {
     var a = el("a", cls, text);
     a.href = installUrl(where); a.target = "_blank"; a.rel = "noopener";
-    a.addEventListener("click", function () { track("install_click", { store: lastDomain, where: where }, "AddToCart"); });
+    a.addEventListener("click", function () {
+      track("install_click", { store: lastDomain, where: where }, "AddToCart");
+      // Our own count (no cookies): which check led to a click on Install.
+      if (lastId) { try { fetch(API, { method: "POST", headers: { "Content-Type": "text/plain" }, keepalive: true, body: JSON.stringify({ intent: "install_click", id: lastId, where: where }) }).catch(function () {}); } catch (e) {} }
+    });
     return a;
   }
   // ---- Report: one list, 1st problem open, the rest locked (real titles), one box to unlock ----
