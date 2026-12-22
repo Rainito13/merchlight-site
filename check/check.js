@@ -411,50 +411,50 @@
       nc: function (p) { return ["Every product page (we read " + p + ")", "Google Merchant Center", "Your Google & Meta ads", "Stock and orders"]; },
       unlock: "Unlock your full report, free", unlockSub: "Where each problem is and how to fix it, plus everything we can't check from outside.",
       or: "or", mailBtn: "Email me the report", phoneTitle: "Get your full report", phoneSub: "We'll email it so you can open it on your computer.", send: "Send it",
-      note: "Free plan · 2-minute setup · reads your store, never changes it", sent: "Sent. Your first problems are unlocked; install free to see everything.",
-      bar: function (u, n) { return u + " of " + n + " problems unlocked"; }, barBtn: "Unlock all" },
+      note: "No card needed · Your report is waiting in the app", sent: "Sent. Your first problems are unlocked; install free to see everything.",
+      bar: function (u, n) { return u + " of " + n + " problems unlocked"; }, unlockN: function (n) { return n === 1 ? "Unlock the remaining problem" : "Unlock the " + n + " remaining problems"; }, inst: "Install free · 1 minute", barBtn: "Unlock all" },
     es: { title: "El informe de tu tienda", prog: function (u, n) { return u + " de " + n + " desbloqueados"; }, notChecked: "No revisado desde fuera",
       nc: function (p) { return ["Todas las páginas de producto (leímos " + p + ")", "Google Merchant Center", "Tus anuncios de Google y Meta", "Stock y pedidos"]; },
       unlock: "Desbloquea tu informe completo, gratis", unlockSub: "Dónde está cada problema y cómo arreglarlo, y todo lo que no podemos revisar desde fuera.",
       or: "o", mailBtn: "Envíame el informe", phoneTitle: "Recibe tu informe completo", phoneSub: "Te lo enviamos por email para abrirlo en tu ordenador.", send: "Enviar",
-      note: "Plan gratis · configuración en 2 minutos · lee tu tienda, nunca la cambia", sent: "Enviado. Tus primeros problemas están desbloqueados; instala gratis para verlo todo.",
-      bar: function (u, n) { return u + " de " + n + " problemas desbloqueados"; }, barBtn: "Desbloquear" },
+      note: "Sin tarjeta · Tu informe te espera en la app", sent: "Enviado. Tus primeros problemas están desbloqueados; instala gratis para verlo todo.",
+      bar: function (u, n) { return u + " de " + n + " problemas desbloqueados"; }, unlockN: function (n) { return n === 1 ? "Desbloquea el problema restante" : "Desbloquea los " + n + " problemas restantes"; }, inst: "Instalar gratis · 1 minuto", barBtn: "Desbloquear" },
     "pt-BR": { title: "O relatório da sua loja", prog: function (u, n) { return u + " de " + n + " desbloqueados"; }, notChecked: "Não verificado de fora",
       nc: function (p) { return ["Todas as páginas de produto (lemos " + p + ")", "Google Merchant Center", "Seus anúncios do Google e da Meta", "Estoque e pedidos"]; },
       unlock: "Desbloqueie seu relatório completo, grátis", unlockSub: "Onde está cada problema e como corrigir, e tudo o que não conseguimos verificar de fora.",
       or: "ou", mailBtn: "Me envie o relatório", phoneTitle: "Receba seu relatório completo", phoneSub: "Enviamos por email para você abrir no computador.", send: "Enviar",
-      note: "Plano grátis · configuração em 2 minutos · lê sua loja, nunca a altera", sent: "Enviado. Os primeiros problemas estão desbloqueados; instale grátis para ver tudo.",
-      bar: function (u, n) { return u + " de " + n + " problemas desbloqueados"; }, barBtn: "Desbloquear" },
+      note: "Sem cartão · Seu relatório espera por você no app", sent: "Enviado. Os primeiros problemas estão desbloqueados; instale grátis para ver tudo.",
+      bar: function (u, n) { return u + " de " + n + " problemas desbloqueados"; }, unlockN: function (n) { return n === 1 ? "Desbloqueie o problema restante" : "Desbloqueie os " + n + " problemas restantes"; }, inst: "Instalar grátis · 1 minuto", barBtn: "Desbloquear" },
     "pt-PT": { title: "O relatório da tua loja", prog: function (u, n) { return u + " de " + n + " desbloqueados"; }, notChecked: "Não verificado de fora",
       nc: function (p) { return ["Todas as páginas de produto (lemos " + p + ")", "Google Merchant Center", "Os teus anúncios Google e Meta", "Stock e encomendas"]; },
       unlock: "Desbloqueia o teu relatório completo, grátis", unlockSub: "Onde está cada problema e como o corrigir, e tudo o que não conseguimos verificar de fora.",
       or: "ou", mailBtn: "Envia-me o relatório", phoneTitle: "Recebe o teu relatório completo", phoneSub: "Enviamos por email para o abrires no computador.", send: "Enviar",
-      note: "Plano grátis · configuração em 2 minutos · lê a tua loja, nunca a altera", sent: "Enviado. Os primeiros problemas estão desbloqueados; instala grátis para veres tudo.",
-      bar: function (u, n) { return u + " de " + n + " problemas desbloqueados"; }, barBtn: "Desbloquear" },
+      note: "Sem cartão · O teu relatório está à tua espera na app", sent: "Enviado. Os primeiros problemas estão desbloqueados; instala grátis para veres tudo.",
+      bar: function (u, n) { return u + " de " + n + " problemas desbloqueados"; }, unlockN: function (n) { return n === 1 ? "Desbloqueia o problema que falta" : "Desbloqueia os " + n + " problemas que faltam"; }, inst: "Instalar grátis · 1 minuto", barBtn: "Desbloquear" },
     fr: { title: "Le rapport de votre boutique", prog: function (u, n) { return u + " sur " + n + " débloqués"; }, notChecked: "Non vérifié de l'extérieur",
       nc: function (p) { return ["Toutes les fiches produit (on en a lu " + p + ")", "Google Merchant Center", "Vos pubs Google et Meta", "Stock et commandes"]; },
       unlock: "Débloquez votre rapport complet, gratuit", unlockSub: "Où se trouve chaque problème et comment le corriger, plus tout ce qu'on ne peut pas vérifier de l'extérieur.",
       or: "ou", mailBtn: "M'envoyer le rapport", phoneTitle: "Recevez votre rapport complet", phoneSub: "On vous l'envoie par email pour l'ouvrir sur votre ordinateur.", send: "Envoyer",
-      note: "Offre gratuite · installation en 2 minutes · lit votre boutique, ne la modifie jamais", sent: "Envoyé. Vos premiers problèmes sont débloqués ; installez gratuitement pour tout voir.",
-      bar: function (u, n) { return u + " sur " + n + " problèmes débloqués"; }, barBtn: "Tout débloquer" },
+      note: "Sans carte · Votre rapport vous attend dans l’app", sent: "Envoyé. Vos premiers problèmes sont débloqués ; installez gratuitement pour tout voir.",
+      bar: function (u, n) { return u + " sur " + n + " problèmes débloqués"; }, unlockN: function (n) { return n === 1 ? "Débloquez le problème restant" : "Débloquez les " + n + " problèmes restants"; }, inst: "Installer gratuitement · 1 minute", barBtn: "Tout débloquer" },
     de: { title: "Dein Shop-Bericht", prog: function (u, n) { return u + " von " + n + " freigeschaltet"; }, notChecked: "Von außen nicht geprüft",
       nc: function (p) { return ["Jede Produktseite (wir haben " + p + " gelesen)", "Google Merchant Center", "Deine Google- und Meta-Anzeigen", "Bestand und Bestellungen"]; },
       unlock: "Schalte deinen vollen Bericht frei, kostenlos", unlockSub: "Wo jedes Problem steckt und wie du es behebst, plus alles, was wir von außen nicht prüfen können.",
       or: "oder", mailBtn: "Bericht per E-Mail", phoneTitle: "Hol dir deinen vollen Bericht", phoneSub: "Wir mailen ihn dir, damit du ihn am Computer öffnen kannst.", send: "Senden",
-      note: "Kostenloser Plan · Einrichtung in 2 Minuten · liest deinen Shop, ändert nie etwas", sent: "Gesendet. Deine ersten Probleme sind freigeschaltet; installiere kostenlos, um alles zu sehen.",
-      bar: function (u, n) { return u + " von " + n + " Problemen freigeschaltet"; }, barBtn: "Alle freischalten" },
+      note: "Ohne Karte · Dein Bericht wartet in der App", sent: "Gesendet. Deine ersten Probleme sind freigeschaltet; installiere kostenlos, um alles zu sehen.",
+      bar: function (u, n) { return u + " von " + n + " Problemen freigeschaltet"; }, unlockN: function (n) { return n === 1 ? "Schalte das übrige Problem frei" : "Schalte die " + n + " übrigen Probleme frei"; }, inst: "Kostenlos installieren · 1 Minute", barBtn: "Alle freischalten" },
     sv: { title: "Din butiksrapport", prog: function (u, n) { return u + " av " + n + " upplåsta"; }, notChecked: "Inte kontrollerat utifrån",
       nc: function (p) { return ["Varje produktsida (vi läste " + p + ")", "Google Merchant Center", "Dina Google- och Meta-annonser", "Lager och beställningar"]; },
       unlock: "Lås upp hela rapporten, gratis", unlockSub: "Var varje problem finns och hur du åtgärdar det, plus allt vi inte kan kontrollera utifrån.",
       or: "eller", mailBtn: "Mejla mig rapporten", phoneTitle: "Få hela rapporten", phoneSub: "Vi mejlar den så att du kan öppna den på datorn.", send: "Skicka",
-      note: "Gratisplan · igång på 2 minuter · läser din butik, ändrar aldrig något", sent: "Skickat. Dina första problem är upplåsta; installera gratis för att se allt.",
-      bar: function (u, n) { return u + " av " + n + " problem upplåsta"; }, barBtn: "Lås upp allt" },
+      note: "Inget kort · Din rapport väntar i appen", sent: "Skickat. Dina första problem är upplåsta; installera gratis för att se allt.",
+      bar: function (u, n) { return u + " av " + n + " problem upplåsta"; }, unlockN: function (n) { return n === 1 ? "Lås upp det återstående problemet" : "Lås upp de " + n + " återstående problemen"; }, inst: "Installera gratis · 1 minut", barBtn: "Lås upp allt" },
     hi: { title: "आपके स्टोर की रिपोर्ट", prog: function (u, n) { return n + " में से " + u + " अनलॉक"; }, notChecked: "बाहर से नहीं जाँचा गया",
       nc: function (p) { return ["हर प्रोडक्ट पेज (हमने " + p + " पढ़े)", "Google Merchant Center", "आपके Google और Meta विज्ञापन", "स्टॉक और ऑर्डर"]; },
       unlock: "अपनी पूरी रिपोर्ट अनलॉक करें, मुफ़्त", unlockSub: "हर समस्या कहाँ है और उसे कैसे ठीक करें, साथ ही वह सब जो हम बाहर से नहीं जाँच सकते।",
       or: "या", mailBtn: "रिपोर्ट ईमेल करें", phoneTitle: "अपनी पूरी रिपोर्ट पाएँ", phoneSub: "हम इसे ईमेल करेंगे ताकि आप इसे कंप्यूटर पर खोल सकें।", send: "भेजें",
-      note: "मुफ़्त प्लान · 2 मिनट में सेटअप · आपका स्टोर पढ़ता है, कभी बदलता नहीं", sent: "भेज दिया। आपकी पहली समस्याएँ अनलॉक हो गईं; सब देखने के लिए मुफ़्त इंस्टॉल करें।",
-      bar: function (u, n) { return n + " में से " + u + " समस्याएँ अनलॉक"; }, barBtn: "सब अनलॉक करें" }
+      note: "कार्ड की ज़रूरत नहीं · आपकी रिपोर्ट ऐप में इंतज़ार कर रही है", sent: "भेज दिया। आपकी पहली समस्याएँ अनलॉक हो गईं; सब देखने के लिए मुफ़्त इंस्टॉल करें।",
+      bar: function (u, n) { return n + " में से " + u + " समस्याएँ अनलॉक"; }, unlockN: function (n) { return n === 1 ? "बाकी 1 समस्या अनलॉक करें" : "बाकी " + n + " समस्याएँ अनलॉक करें"; }, inst: "मुफ़्त इंस्टॉल करें · 1 मिनट", barBtn: "सब अनलॉक करें" }
   }[LANG] || null;
   (function () {
     var css = document.createElement("style");
@@ -522,14 +522,14 @@
     nc.appendChild(ul); rep.appendChild(nc);
     var phone = isPhone();
     var un = el("div", "ml-un"); un.id = "ml-unlock";
-    un.appendChild(el("h3", "", phone ? RP.phoneTitle : RP.unlock));
+    un.appendChild(el("h3", "", phone ? RP.phoneTitle : (n - unlocked > 0 ? RP.unlockN(n - unlocked) : RP.unlock)));
     un.appendChild(el("p", "", phone ? RP.phoneSub : RP.unlockSub));
     var btns = el("div", "ml-btns");
     var f = el("form", "ml-em"); f.noValidate = true;
     var inp = el("input"); inp.type = "email"; inp.autocomplete = "email"; inp.placeholder = "you@yourstore.com"; inp.required = true; inp.setAttribute("aria-label", "Email");
     var b = el("button", "", phone ? RP.send : RP.mailBtn); b.type = "submit";
     f.appendChild(inp); f.appendChild(b);
-    var inst = installLink(phone ? "ml-sec" : "ml-pri", "result_unlock", UP.btn);
+    var inst = installLink(phone ? "ml-sec" : "ml-pri", "result_unlock", RP.inst);
     if (phone) { btns.appendChild(f); btns.appendChild(el("span", "ml-or", RP.or)); btns.appendChild(inst); }
     else { btns.appendChild(inst); btns.appendChild(el("span", "ml-or", RP.or)); btns.appendChild(f); }
     if (emailed) { f.style.display = "none"; Array.prototype.forEach.call(btns.querySelectorAll(".ml-or"), function (o) { o.style.display = "none"; }); }
