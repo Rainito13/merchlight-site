@@ -412,49 +412,49 @@
       unlock: "Unlock your full report, free", unlockSub: "Where each problem is and how to fix it, plus everything we can't check from outside.",
       or: "or", mailBtn: "Email me the report", phoneTitle: "Get your full report", phoneSub: "We'll email it so you can open it on your computer.", send: "Send it",
       note: "No card needed · Your report is waiting in the app", sent: "Sent. Your first problems are unlocked; install free to see everything.",
-      bar: function (u, n) { return u + " of " + n + " problems unlocked"; }, unlockN: function (n) { return n === 1 ? "Unlock the remaining problem" : "Unlock the " + n + " remaining problems"; }, inst: "Install free · 1 minute", barBtn: "Unlock all" },
+      bar: function (u, n) { return u + " of " + n + " problems unlocked"; }, unlockN: function (n) { return n === 1 ? "Unlock the remaining problem" : "Unlock the " + n + " remaining problems"; }, inst: "Install free · 1 minute", barBtn: "Unlock all", fix: "Fix with MerchLight →", fixLk: "See and fix · free →" },
     es: { title: "El informe de tu tienda", prog: function (u, n) { return u + " de " + n + " desbloqueados"; }, notChecked: "No revisado desde fuera",
       nc: function (p) { return ["Todas las páginas de producto (leímos " + p + ")", "Google Merchant Center", "Tus anuncios de Google y Meta", "Stock y pedidos"]; },
       unlock: "Desbloquea tu informe completo, gratis", unlockSub: "Dónde está cada problema y cómo arreglarlo, y todo lo que no podemos revisar desde fuera.",
       or: "o", mailBtn: "Envíame el informe", phoneTitle: "Recibe tu informe completo", phoneSub: "Te lo enviamos por email para abrirlo en tu ordenador.", send: "Enviar",
       note: "Sin tarjeta · Tu informe te espera en la app", sent: "Enviado. Tus primeros problemas están desbloqueados; instala gratis para verlo todo.",
-      bar: function (u, n) { return u + " de " + n + " problemas desbloqueados"; }, unlockN: function (n) { return n === 1 ? "Desbloquea el problema restante" : "Desbloquea los " + n + " problemas restantes"; }, inst: "Instalar gratis · 1 minuto", barBtn: "Desbloquear" },
+      bar: function (u, n) { return u + " de " + n + " problemas desbloqueados"; }, unlockN: function (n) { return n === 1 ? "Desbloquea el problema restante" : "Desbloquea los " + n + " problemas restantes"; }, inst: "Instalar gratis · 1 minuto", barBtn: "Desbloquear", fix: "Arreglar con MerchLight →", fixLk: "Ver y arreglar · gratis →" },
     "pt-BR": { title: "O relatório da sua loja", prog: function (u, n) { return u + " de " + n + " desbloqueados"; }, notChecked: "Não verificado de fora",
       nc: function (p) { return ["Todas as páginas de produto (lemos " + p + ")", "Google Merchant Center", "Seus anúncios do Google e da Meta", "Estoque e pedidos"]; },
       unlock: "Desbloqueie seu relatório completo, grátis", unlockSub: "Onde está cada problema e como corrigir, e tudo o que não conseguimos verificar de fora.",
       or: "ou", mailBtn: "Me envie o relatório", phoneTitle: "Receba seu relatório completo", phoneSub: "Enviamos por email para você abrir no computador.", send: "Enviar",
       note: "Sem cartão · Seu relatório espera por você no app", sent: "Enviado. Os primeiros problemas estão desbloqueados; instale grátis para ver tudo.",
-      bar: function (u, n) { return u + " de " + n + " problemas desbloqueados"; }, unlockN: function (n) { return n === 1 ? "Desbloqueie o problema restante" : "Desbloqueie os " + n + " problemas restantes"; }, inst: "Instalar grátis · 1 minuto", barBtn: "Desbloquear" },
+      bar: function (u, n) { return u + " de " + n + " problemas desbloqueados"; }, unlockN: function (n) { return n === 1 ? "Desbloqueie o problema restante" : "Desbloqueie os " + n + " problemas restantes"; }, inst: "Instalar grátis · 1 minuto", barBtn: "Desbloquear", fix: "Arreglar con MerchLight →", fixLk: "Ver y arreglar · gratis →" },
     "pt-PT": { title: "O relatório da tua loja", prog: function (u, n) { return u + " de " + n + " desbloqueados"; }, notChecked: "Não verificado de fora",
       nc: function (p) { return ["Todas as páginas de produto (lemos " + p + ")", "Google Merchant Center", "Os teus anúncios Google e Meta", "Stock e encomendas"]; },
       unlock: "Desbloqueia o teu relatório completo, grátis", unlockSub: "Onde está cada problema e como o corrigir, e tudo o que não conseguimos verificar de fora.",
       or: "ou", mailBtn: "Envia-me o relatório", phoneTitle: "Recebe o teu relatório completo", phoneSub: "Enviamos por email para o abrires no computador.", send: "Enviar",
       note: "Sem cartão · O teu relatório está à tua espera na app", sent: "Enviado. Os primeiros problemas estão desbloqueados; instala grátis para veres tudo.",
-      bar: function (u, n) { return u + " de " + n + " problemas desbloqueados"; }, unlockN: function (n) { return n === 1 ? "Desbloqueia o problema que falta" : "Desbloqueia os " + n + " problemas que faltam"; }, inst: "Instalar grátis · 1 minuto", barBtn: "Desbloquear" },
+      bar: function (u, n) { return u + " de " + n + " problemas desbloqueados"; }, unlockN: function (n) { return n === 1 ? "Desbloqueia o problema que falta" : "Desbloqueia os " + n + " problemas que faltam"; }, inst: "Instalar grátis · 1 minuto", barBtn: "Desbloquear", fix: "Arreglar con MerchLight →", fixLk: "Ver y arreglar · gratis →" },
     fr: { title: "Le rapport de votre boutique", prog: function (u, n) { return u + " sur " + n + " débloqués"; }, notChecked: "Non vérifié de l'extérieur",
       nc: function (p) { return ["Toutes les fiches produit (on en a lu " + p + ")", "Google Merchant Center", "Vos pubs Google et Meta", "Stock et commandes"]; },
       unlock: "Débloquez votre rapport complet, gratuit", unlockSub: "Où se trouve chaque problème et comment le corriger, plus tout ce qu'on ne peut pas vérifier de l'extérieur.",
       or: "ou", mailBtn: "M'envoyer le rapport", phoneTitle: "Recevez votre rapport complet", phoneSub: "On vous l'envoie par email pour l'ouvrir sur votre ordinateur.", send: "Envoyer",
       note: "Sans carte · Votre rapport vous attend dans l’app", sent: "Envoyé. Vos premiers problèmes sont débloqués ; installez gratuitement pour tout voir.",
-      bar: function (u, n) { return u + " sur " + n + " problèmes débloqués"; }, unlockN: function (n) { return n === 1 ? "Débloquez le problème restant" : "Débloquez les " + n + " problèmes restants"; }, inst: "Installer gratuitement · 1 minute", barBtn: "Tout débloquer" },
+      bar: function (u, n) { return u + " sur " + n + " problèmes débloqués"; }, unlockN: function (n) { return n === 1 ? "Débloquez le problème restant" : "Débloquez les " + n + " problèmes restants"; }, inst: "Installer gratuitement · 1 minute", barBtn: "Tout débloquer", fix: "Corriger avec MerchLight →", fixLk: "Voir et corriger · gratuit →" },
     de: { title: "Dein Shop-Bericht", prog: function (u, n) { return u + " von " + n + " freigeschaltet"; }, notChecked: "Von außen nicht geprüft",
       nc: function (p) { return ["Jede Produktseite (wir haben " + p + " gelesen)", "Google Merchant Center", "Deine Google- und Meta-Anzeigen", "Bestand und Bestellungen"]; },
       unlock: "Schalte deinen vollen Bericht frei, kostenlos", unlockSub: "Wo jedes Problem steckt und wie du es behebst, plus alles, was wir von außen nicht prüfen können.",
       or: "oder", mailBtn: "Bericht per E-Mail", phoneTitle: "Hol dir deinen vollen Bericht", phoneSub: "Wir mailen ihn dir, damit du ihn am Computer öffnen kannst.", send: "Senden",
       note: "Ohne Karte · Dein Bericht wartet in der App", sent: "Gesendet. Deine ersten Probleme sind freigeschaltet; installiere kostenlos, um alles zu sehen.",
-      bar: function (u, n) { return u + " von " + n + " Problemen freigeschaltet"; }, unlockN: function (n) { return n === 1 ? "Schalte das übrige Problem frei" : "Schalte die " + n + " übrigen Probleme frei"; }, inst: "Kostenlos installieren · 1 Minute", barBtn: "Alle freischalten" },
+      bar: function (u, n) { return u + " von " + n + " Problemen freigeschaltet"; }, unlockN: function (n) { return n === 1 ? "Schalte das übrige Problem frei" : "Schalte die " + n + " übrigen Probleme frei"; }, inst: "Kostenlos installieren · 1 Minute", barBtn: "Alle freischalten", fix: "Mit MerchLight beheben →", fixLk: "Ansehen und beheben · kostenlos →" },
     sv: { title: "Din butiksrapport", prog: function (u, n) { return u + " av " + n + " upplåsta"; }, notChecked: "Inte kontrollerat utifrån",
       nc: function (p) { return ["Varje produktsida (vi läste " + p + ")", "Google Merchant Center", "Dina Google- och Meta-annonser", "Lager och beställningar"]; },
       unlock: "Lås upp hela rapporten, gratis", unlockSub: "Var varje problem finns och hur du åtgärdar det, plus allt vi inte kan kontrollera utifrån.",
       or: "eller", mailBtn: "Mejla mig rapporten", phoneTitle: "Få hela rapporten", phoneSub: "Vi mejlar den så att du kan öppna den på datorn.", send: "Skicka",
       note: "Inget kort · Din rapport väntar i appen", sent: "Skickat. Dina första problem är upplåsta; installera gratis för att se allt.",
-      bar: function (u, n) { return u + " av " + n + " problem upplåsta"; }, unlockN: function (n) { return n === 1 ? "Lås upp det återstående problemet" : "Lås upp de " + n + " återstående problemen"; }, inst: "Installera gratis · 1 minut", barBtn: "Lås upp allt" },
+      bar: function (u, n) { return u + " av " + n + " problem upplåsta"; }, unlockN: function (n) { return n === 1 ? "Lås upp det återstående problemet" : "Lås upp de " + n + " återstående problemen"; }, inst: "Installera gratis · 1 minut", barBtn: "Lås upp allt", fix: "Åtgärda med MerchLight →", fixLk: "Se och åtgärda · gratis →" },
     hi: { title: "आपके स्टोर की रिपोर्ट", prog: function (u, n) { return n + " में से " + u + " अनलॉक"; }, notChecked: "बाहर से नहीं जाँचा गया",
       nc: function (p) { return ["हर प्रोडक्ट पेज (हमने " + p + " पढ़े)", "Google Merchant Center", "आपके Google और Meta विज्ञापन", "स्टॉक और ऑर्डर"]; },
       unlock: "अपनी पूरी रिपोर्ट अनलॉक करें, मुफ़्त", unlockSub: "हर समस्या कहाँ है और उसे कैसे ठीक करें, साथ ही वह सब जो हम बाहर से नहीं जाँच सकते।",
       or: "या", mailBtn: "रिपोर्ट ईमेल करें", phoneTitle: "अपनी पूरी रिपोर्ट पाएँ", phoneSub: "हम इसे ईमेल करेंगे ताकि आप इसे कंप्यूटर पर खोल सकें।", send: "भेजें",
       note: "कार्ड की ज़रूरत नहीं · आपकी रिपोर्ट ऐप में इंतज़ार कर रही है", sent: "भेज दिया। आपकी पहली समस्याएँ अनलॉक हो गईं; सब देखने के लिए मुफ़्त इंस्टॉल करें।",
-      bar: function (u, n) { return n + " में से " + u + " समस्याएँ अनलॉक"; }, unlockN: function (n) { return n === 1 ? "बाकी 1 समस्या अनलॉक करें" : "बाकी " + n + " समस्याएँ अनलॉक करें"; }, inst: "मुफ़्त इंस्टॉल करें · 1 मिनट", barBtn: "सब अनलॉक करें" }
+      bar: function (u, n) { return n + " में से " + u + " समस्याएँ अनलॉक"; }, unlockN: function (n) { return n === 1 ? "बाकी 1 समस्या अनलॉक करें" : "बाकी " + n + " समस्याएँ अनलॉक करें"; }, inst: "मुफ़्त इंस्टॉल करें · 1 मिनट", barBtn: "सब अनलॉक करें", fix: "MerchLight से ठीक करें →", fixLk: "देखें और ठीक करें · मुफ़्त →" }
   }[LANG] || null;
   (function () {
     var css = document.createElement("style");
@@ -467,6 +467,7 @@
       ".ml-it .t{font-family:var(--display);font-weight:800;font-size:15px;color:var(--night);display:block}" +
       ".ml-it .x{display:block;font-size:13.5px;color:var(--muted);margin-top:3px;line-height:1.45}" +
       ".ml-it.lk .x{filter:blur(4.5px);user-select:none;pointer-events:none}" +
+      ".ml-fix{display:inline-block;margin-top:9px;background:#EEF1FF;color:var(--indigo);font-family:var(--display);font-weight:900;font-size:13px;border-radius:999px;padding:7px 13px;border:1.5px solid #C9D2FA;text-decoration:none;white-space:nowrap}.ml-fix:hover{background:#E2E7FF}.ml-fix.lkb{background:var(--indigo);color:#fff;border-color:var(--indigo)}" +
       ".ml-sk{display:block;height:9px;border-radius:9px;background:#E7EAF3;margin-top:8px;width:78%}.ml-sk+.ml-sk{width:52%;margin-top:6px}" +
       ".ml-lock{display:inline-block;width:11px;height:13px;margin-right:7px;vertical-align:-1px;background:url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"%2355607E\" stroke-width=\"2.6\" stroke-linecap=\"round\"><rect x=\"4\" y=\"11\" width=\"16\" height=\"11\" rx=\"2\"/><path d=\"M8 11V7a4 4 0 0 1 8 0v4\"/></svg>') no-repeat center/contain}" +
       ".ml-nc{padding:12px 20px 14px;border-bottom:1px solid #F0F1F6;background:#FAFBFE}.ml-nc b{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-family:var(--display)}" +
@@ -485,7 +486,8 @@
       ".ml-ckbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid #E3E6F2;box-shadow:0 -6px 20px rgba(0,0,0,.08);padding:10px 14px;display:flex;align-items:center;gap:10px}" +
       ".ml-ckbar span{flex:1;font-size:13px;font-weight:800;line-height:1.25;color:var(--night)}.ml-ckbar a{background:#3D55E0;color:#fff;border-radius:999px;padding:11px 16px;font-weight:900;font-size:14px;text-decoration:none;white-space:nowrap}" +
       "body.ml-hasbar .ml-top{bottom:84px}@media (min-width:900px){.ml-ckbar{display:none}body.ml-hasbar .ml-top{bottom:22px}.ck-consent{left:16px;right:auto;margin:0;max-width:420px}}" +
-      "@media (max-width:700px){.ml-it,.ml-rh,.ml-nc,.ml-un{padding-left:14px;padding-right:14px}.ml-em{flex-basis:100%}.ml-btns .ml-sec,.ml-btns .ml-pri{width:100%;box-sizing:border-box}.ml-btns .ml-or{width:100%;text-align:center}}";
+      "@media (max-width:420px){.ml-it{flex-wrap:wrap;gap:6px}.ml-it>div{flex-basis:100%}}" +
+      "@media (max-width:700px){.ml-fix{font-size:12px;padding:6px 10px}.ml-it,.ml-rh,.ml-nc,.ml-un{padding-left:14px;padding-right:14px}.ml-em{flex-basis:100%}.ml-btns .ml-sec,.ml-btns .ml-pri{width:100%;box-sizing:border-box}.ml-btns .ml-or{width:100%;text-align:center}}";
     document.head.appendChild(css);
   })();
   var lastReport = null;
@@ -515,6 +517,7 @@
       if (open) body.appendChild(el("span", "x", it.t.detail));
       else if (it.t.detail) { var x = el("span", "x", it.t.detail); x.setAttribute("aria-hidden", "true"); body.appendChild(x); }
       else { body.appendChild(el("span", "ml-sk")); body.appendChild(el("span", "ml-sk")); }
+      if (RP.fix) body.appendChild(installLink(open ? "ml-fix" : "ml-fix lkb", (open ? "fix_open_" : "fix_lock_") + k, open ? RP.fix : RP.fixLk));
       row.appendChild(body); rep.appendChild(row);
     });
     var nc = el("div", "ml-nc"); nc.appendChild(el("b", "", RP.notChecked)); var ul = el("ul");
