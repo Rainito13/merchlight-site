@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Über uns — MerchLight</title>
+<meta name="description" content="MerchLight wird von Leuten gebaut, die selbst Shopify-Shops geführt und skaliert haben. Lerne das Team kennen und warum wir es gebaut haben.">
+<link rel="canonical" href="https://merchlight.com/de/about/">
+<link rel="alternate" hreflang="en" href="https://merchlight.com/about/">
+<link rel="alternate" hreflang="es" href="https://merchlight.com/es/about/">
+<link rel="alternate" hreflang="pt-BR" href="https://merchlight.com/pt-br/about/">
+<link rel="alternate" hreflang="pt-PT" href="https://merchlight.com/pt/about/">
+<link rel="alternate" hreflang="fr" href="https://merchlight.com/fr/about/">
+<link rel="alternate" hreflang="de" href="https://merchlight.com/de/about/">
+<link rel="alternate" hreflang="sv" href="https://merchlight.com/sv/about/">
+<link rel="alternate" hreflang="hi" href="https://merchlight.com/hi/about/">
+<link rel="alternate" hreflang="x-default" href="https://merchlight.com/about/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/icon-192.png">
+<meta property="og:title" content="Über uns — MerchLight">
+<meta property="og:description" content="Gebaut von Leuten, die selbst Shopify-Shops geführt und skaliert haben.">
+<meta property="og:url" content="https://merchlight.com/de/about/">
+<meta property="og:image" content="https://merchlight.com/assets/icon-512.png">
+<link rel="stylesheet" href="/assets/site.css?v=20261208b">
+<link rel="stylesheet" href="/assets/signin.css?v=20261208b">
+<style>
+.ab-hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:48px 0 40px}
+.ab-kicker{display:inline-block;font-family:var(--display);font-weight:800;font-size:.85rem;color:var(--indigo);background:#EEF1FF;border-radius:999px;padding:5px 14px;margin-bottom:16px}
+.ab-hero h1{font-family:var(--display);font-weight:900;font-size:clamp(2.2rem,4.4vw,3.3rem);line-height:1.08;color:var(--night);margin:0 0 18px}
+.ab-hero h1 em{font-style:normal;color:var(--indigo)}
+.ab-hero p{font-size:1.15rem;color:var(--muted);margin:0 0 24px;max-width:52ch}
+.ab-btns{display:flex;gap:12px;flex-wrap:wrap}
+.ab-card-night{background:var(--night);border-radius:var(--radius-lg);padding:32px;color:#DCE3FA;position:relative;overflow:hidden}
+.ab-card-night:before{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,217,120,.45),transparent 70%)}
+.ab-big{font-family:var(--display);font-weight:900;font-size:3.2rem;color:var(--lamp-soft);line-height:1}
+.ab-card-night small{display:block;margin-top:8px;color:#B9C3E6;font-size:1rem}
+.ab-card-night hr{border:0;border-top:1px solid rgba(255,255,255,.12);margin:22px 0}
+.ab-mini{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ab-mini b{display:block;font-family:var(--display);font-weight:900;font-size:1.6rem;color:#fff}
+.ab-mini span{font-size:.9rem;color:#B9C3E6}
+.ab-sec{padding:44px 0}
+.ab-sec h2{font-family:var(--display);font-weight:900;font-size:2rem;color:var(--night);margin:0 0 10px}
+.ab-sec .lead{color:var(--muted);font-size:1.08rem;max-width:62ch;margin:0 0 28px}
+.ab-story{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.ab-story p{margin:0 0 14px;color:var(--ink);font-size:1.05rem;line-height:1.65}
+.ab-quote{background:#FFF8E6;border:1px solid #F7DFA3;border-radius:var(--radius-lg);padding:28px;font-family:var(--display);font-weight:800;font-size:1.35rem;line-height:1.4;color:var(--night)}
+.ab-quote small{display:block;margin-top:14px;font-family:var(--body);font-weight:700;font-size:.95rem;color:var(--muted)}
+.ab-mistakes{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.ab-m{background:var(--white);border:1px solid var(--line);border-radius:var(--radius-lg);padding:22px}
+.ab-m .ic{width:42px;height:42px;border-radius:12px;background:#EEF1FF;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:12px}
+.ab-m h3{font-family:var(--display);font-weight:800;font-size:1.05rem;color:var(--night);margin:0 0 6px}
+.ab-m p{margin:0;color:var(--muted);font-size:.95rem}
+.ab-team{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.ab-person{background:var(--white);border:1px solid var(--line);border-radius:var(--radius-lg);padding:28px;text-align:center}
+.ab-av{width:96px;height:96px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:900;font-size:2rem;color:#fff;background:linear-gradient(135deg,var(--indigo),var(--indigo-deep));box-shadow:0 10px 24px -12px rgba(37,52,138,.8)}
+.ab-av.gold{background:linear-gradient(135deg,#FFD978,#F0A21E);color:var(--night)}
+.ab-av.grid{background:#EEF1FF;color:var(--indigo);font-size:1.6rem}
+.ab-person h3{font-family:var(--display);font-weight:900;font-size:1.25rem;color:var(--night);margin:0}
+.ab-role{display:inline-block;margin:8px 0 12px;font-size:.82rem;font-weight:800;color:var(--indigo);background:#EEF1FF;border-radius:999px;padding:3px 11px}
+.ab-person p{margin:0;color:var(--muted);font-size:.97rem}
+.ab-values{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.ab-v{display:flex;gap:16px;background:var(--white);border:1px solid var(--line);border-radius:var(--radius-lg);padding:22px}
+.ab-v .n{flex:none;width:40px;height:40px;border-radius:50%;background:var(--night);color:var(--lamp-soft);font-family:var(--display);font-weight:900;display:flex;align-items:center;justify-content:center}
+.ab-v h3{font-family:var(--display);font-weight:800;font-size:1.1rem;color:var(--night);margin:0 0 4px}
+.ab-v p{margin:0;color:var(--muted);font-size:.97rem}
+.ab-cta{background:var(--night);border-radius:var(--radius-lg);padding:44px;text-align:center;margin:20px 0 56px}
+.ab-cta h2{color:var(--lamp-soft);font-family:var(--display);font-weight:900;font-size:1.9rem;margin:0 0 10px}
+.ab-cta p{color:#B9C3E6;max-width:56ch;margin:0 auto 22px}
+.ab-cta .ab-btns{justify-content:center}
+.ab-cta .contact{margin-top:20px;font-size:.95rem;color:#B9C3E6}
+.ab-cta .contact a{color:#fff}
+.ab-cta .ab-langs{font-size:.88rem;line-height:1.9}.ab-cta .ab-langs a{color:#DCE3FA}
+@media (max-width:900px){.ab-hero,.ab-story{grid-template-columns:1fr}.ab-mistakes{grid-template-columns:1fr 1fr}.ab-team{grid-template-columns:1fr}.ab-values{grid-template-columns:1fr}}
+@media (max-width:560px){.ab-mistakes{grid-template-columns:1fr}.ab-cta{padding:30px 20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a href="/" aria-label="MerchLight Startseite"><img src="/assets/logo.svg" alt="MerchLight"></a>
+    <nav aria-label="Main">
+      <a href="/#checks">Was geprüft wird</a>
+      <a href="/#how">So funktioniert es</a>
+      <a href="/demo/">In Aktion ansehen</a>
+      <a href="/de/check/">Kostenloser Check</a>
+      <a href="/pricing/">Preise</a>
+      <a href="/guide/">Anleitung</a>
+      <a href="/partners/">Partners</a>
+      <a href="/blog/">Blog</a>
+    </nav>
+    <a class="ml-ig" href="https://www.instagram.com/merchlightapp/" target="_blank" rel="noopener" aria-label="MerchLight · Instagram (@merchlightapp)" title="@merchlightapp · Instagram"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+    <a class="btn btn-primary ml-cta" href="https://apps.shopify.com/merchlight-store-health-check?locale=de" target="_blank" rel="noopener"><img src="/assets/icons/shopify.svg" alt="" width="18" height="18">Zu Shopify hinzufügen</a>
+    <div class="ml-signin">
+      <button type="button" class="ml-signin-btn" aria-label="Anmelden" aria-expanded="false" aria-controls="ml-signin-menu">
+        <svg width="24" height="24" viewBox="-32 -32 64 64" aria-hidden="true"><circle class="glow" cx="0" cy="-1" r="24" fill="#FFD978" opacity=".5"/><path class="fill" d="M0 -15 C9 -15 15 -8 15 0 C15 6 11 9 9 11 C8 12 7.5 13.5 7.5 15 H-7.5 C-7.5 13.5 -8 12 -9 11 C-11 9 -15 6 -15 0 C-15 -8 -9 -15 0 -15 Z"/><rect x="-7" y="17" width="14" height="4" rx="2" fill="#8C92A0"/><rect x="-5" y="22.5" width="10" height="3.5" rx="1.75" fill="#8C92A0"/></svg>
+      </button>
+      <div class="ml-signin-pop" id="ml-signin-menu">
+        <h2>Anmelden</h2>
+        <a class="ml-signin-opt" href="https://app.merchlight.com/admin/login">
+          <span class="ml-signin-ic" style="background:#EEF1FF"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3D55E0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 14h4"/></svg></span>
+          <span><b>Team und Partner</b><small>Interessenten, Kalender und Einnahmen. Wir schicken dir einen Login-Link per E-Mail, ohne Passwort.</small></span>
+          <span class="ml-signin-go" aria-hidden="true">→</span>
+        </a>
+        <a class="ml-signin-opt" href="https://apps.shopify.com/merchlight-store-health-check" target="_blank" rel="noopener">
+          <span class="ml-signin-ic" style="background:#E3F6EC"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#067647" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></span>
+          <span><b>Shop-Betreiber</b><small>MerchLight öffnet sich in deinem Shopify-Admin unter Apps.</small></span>
+          <span class="ml-signin-go" aria-hidden="true">→</span>
+        </a>
+        <p class="ml-signin-foot">Partner? Öffne den persönlichen Link aus deiner Willkommens-E-Mail. Verloren? Schreib an <a href="mailto:partners@merchlight.com">partners@merchlight.com</a>.</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="ab-hero" aria-labelledby="about-title">
+      <div>
+        <span class="ab-kicker">Über MerchLight</span>
+        <h1 id="about-title">Gebaut von Leuten, die <em>Shopify-Shops führen</em>, für alle, die mehr verkaufen wollen.</h1>
+        <p>Wir haben jahrelang eigene Shopify- und Dropshipping-Shops aufgebaut und skaliert. MerchLight ist das Tool, das wir uns damals gewünscht hätten: Es findet, was einen Shop Verkäufe kostet, und zeigt Schritt für Schritt, wie man es behebt.</p>
+        <div class="ab-btns">
+          <a class="btn btn-primary" href="/de/check/">Shop kostenlos prüfen</a>
+          <a class="btn btn-ghost" href="https://apps.shopify.com/merchlight-store-health-check?locale=de" target="_blank" rel="noopener">Zu Shopify hinzufügen</a>
+        </div>
+      </div>
+      <div class="ab-card-night">
+        <div class="ab-big">7-stellig+</div>
+        <small>Gesamtumsatz der Shopify- und Dropshipping-Shops, die unser Team aufgebaut und skaliert hat</small>
+        <hr>
+        <div class="ab-mini">
+          <div><b>7</b><span>Personen im Team</span></div>
+          <div><b>8</b><span>Sprachen</span></div>
+          <div><b>Gratis</b><span>Plan zum Start</span></div>
+          <div><b>1 Min.</b><span>kostenloser Check</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ab-sec" aria-labelledby="story-title">
+      <h2 id="story-title">Warum wir MerchLight gebaut haben</h2>
+      <div class="ab-story">
+        <div>
+          <p>Mit unseren eigenen Shops haben wir immer wieder dasselbe gesehen: Shops mit gutem Produkt, gutem Angebot und einem engagierten Inhaber, die Verkäufe wegen kleiner Dinge verlieren, auf die sie niemand hingewiesen hat.</p>
+          <p>Eine fehlende Größe beim Bestseller. Eine Produktseite, die auf dem Handy zu lange lädt. Anzeigen, die auf ein ausverkauftes Produkt führen. Keine Infos zu Versand oder Rückgabe genau dann, wenn der Kunde sich entscheidet.</p>
+          <p>Wir hatten dieselben Fragen neuer Shop-Betreiber hunderte Male beantwortet. Also haben wir unser Wissen in Checks verwandelt, die auf jedem Shop laufen – in klarer Sprache und mit der Lösung für jedes Problem.</p>
+        </div>
+        <div class="ab-quote">“Die meisten Shops scheitern nicht am Produkt. Sie scheitern an kleinen Dingen, die leicht zu beheben sind – wenn man weiß, dass es sie gibt.”<small>Paulo Lopes, Gründer &amp; CEO</small></div>
+      </div>
+    </section>
+
+    <section class="ab-sec" aria-labelledby="mistakes-title">
+      <h2 id="mistakes-title">Die Fehler, die wir jeden Tag sehen</h2>
+      <p class="lead">Aus unseren eigenen Shops und den Shops, die wir täglich prüfen: Das sind die Probleme, die am meisten Umsatz kosten – und nach denen MerchLight zuerst sucht.</p>
+      <div class="ab-mistakes">
+        <article class="ab-m"><div class="ic" aria-hidden="true">📏</div><h3>Produktseiten, die Fragen offen lassen</h3><p>Keine Größe, kein Material, keine Fotos aus dem richtigen Winkel. Käufer fragen woanders nach.</p></article>
+        <article class="ab-m"><div class="ic" aria-hidden="true">⚡</div><h3>Langsame Seiten auf dem Handy</h3><p>Die meisten kaufen am Handy. Jede zusätzliche Sekunde auf einer Produktseite kostet Käufer.</p></article>
+        <article class="ab-m"><div class="ic" aria-hidden="true">📣</div><h3>Anzeigen, die ins Leere führen</h3><p>Klicks bezahlen für Produkte, die ausverkauft, versteckt oder bei Google nicht freigegeben sind.</p></article>
+        <article class="ab-m"><div class="ic" aria-hidden="true">🛡️</div><h3>Fehlende Vertrauenssignale</h3><p>Lieferzeiten, Rückgabe und Kontaktdaten, die Käufer kurz vor dem Bezahlen nicht finden.</p></article>
+      </div>
+    </section>
+
+    <section class="ab-sec" aria-labelledby="team-title">
+      <h2 id="team-title">Das Team</h2>
+      <p class="lead">Ein kleines Team mit jahrelanger Praxiserfahrung mit Shopify: Shop-Betreiber, die gelernt haben, was funktioniert, und Entwickler, die daraus Checks für jeden Shop machen.</p>
+      <div class="ab-team">
+        <article class="ab-person">
+          <div class="ab-av gold" aria-hidden="true">PL</div>
+          <h3>Paulo Lopes</h3>
+          <span class="ab-role">Gründer &amp; CEO</span>
+          <p>Verantwortet Richtung und Produkt von MerchLight. Hat Shopify- und Dropshipping-Shops aufgebaut und skaliert und kennt die Hürden neuer Shop-Betreiber aus erster Hand.</p>
+        </article>
+        <article class="ab-person">
+          <div class="ab-av" aria-hidden="true">RA</div>
+          <h3>Rui Almeida</h3>
+          <span class="ab-role">Mitgründer</span>
+          <p>Hat MerchLight mit Paulo gegründet und bringt dieselbe Praxiserfahrung im Führen und Wachsen von Shopify-Shops mit.</p>
+        </article>
+        <article class="ab-person">
+          <div class="ab-av grid" aria-hidden="true">+5</div>
+          <h3>Entwicklungsteam</h3>
+          <span class="ab-role">5 Entwickler</span>
+          <p>Fünf qualifizierte Entwickler, die die Checks von MerchLight bauen und pflegen, Shopifys Änderungen im Blick behalten und jede Woche Neues liefern.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="ab-sec" aria-labelledby="values-title">
+      <h2 id="values-title">Wofür wir stehen</h2>
+      <div class="ab-values">
+        <div class="ab-v"><span class="n">1</span><div><h3>Ehrliche Bewertungen</h3><p>Keine falschen 100/100, damit du dich gut fühlst. Wenn dich etwas Verkäufe kostet, sagen wir es dir – und auch, was wir nicht sehen können.</p></div></div>
+        <div class="ab-v"><span class="n">2</span><div><h3>Klare Sprache</h3><p>Jedes Problem kommt mit seiner Bedeutung für deinen Umsatz und der Lösung. Ohne Fachchinesisch, in 8 Sprachen.</p></div></div>
+        <div class="ab-v"><span class="n">3</span><div><h3>Das Teuerste zuerst</h3><p>Wir ordnen die Probleme, damit deine Zeit dorthin geht, wo Verkäufe am schnellsten zurückkommen.</p></div></div>
+        <div class="ab-v"><span class="n">4</span><div><h3>Gemeinsam mit Händlern gebaut</h3><p>Neue Checks entstehen aus echten Fragen von Händlern. Brauchst du etwas? Sag es uns.</p></div></div>
+      </div>
+    </section>
+
+    <section class="ab-cta" aria-labelledby="cta-title">
+      <h2 id="cta-title">Finde heraus, was deinen Shop Verkäufe kostet</h2>
+      <p>Füge den Link deines Shops ein und erhalte in etwa einer Minute deine Bewertung und die wichtigsten Probleme. Kostenlos, ohne Installation.</p>
+      <div class="ab-btns">
+        <a class="btn btn-primary" href="/de/check/">Shop kostenlos prüfen</a>
+        <a class="btn btn-ghost" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.35)" href="https://apps.shopify.com/merchlight-store-health-check?locale=de" target="_blank" rel="noopener">Zu Shopify hinzufügen</a>
+      </div>
+      <p class="contact">Fragen? <a href="mailto:support@merchlight.com">support@merchlight.com</a> · <a href="https://www.instagram.com/merchlightapp/" target="_blank" rel="noopener">@merchlightapp</a></p>
+      <p class="contact ab-langs">Auch auf: <a href="/about/" hreflang="en" lang="en">English</a> · <a href="/es/about/" hreflang="es" lang="es">Español</a> · <a href="/pt-br/about/" hreflang="pt-BR" lang="pt-BR">Português (BR)</a> · <a href="/pt/about/" hreflang="pt-PT" lang="pt-PT">Português (PT)</a> · <a href="/fr/about/" hreflang="fr" lang="fr">Français</a> · <a href="/sv/about/" hreflang="sv" lang="sv">Svenska</a> · <a href="/hi/about/" hreflang="hi" lang="hi">हिन्दी</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="row">
+      <span>© 2026 MerchLight</span>
+      <nav aria-label="Legal">
+        <a href="/de/about/">Über uns</a>
+        <a href="/privacy/">Datenschutz</a>
+        <a href="/terms/">AGB</a><a href="/guide/">Anleitung</a><a href="/blog/">Blog</a><a href="/partners/">Partners</a>
+        <a href="mailto:support@merchlight.com">support@merchlight.com</a><a class="ml-ig-foot" href="https://www.instagram.com/merchlightapp/" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@merchlightapp</a>
+      </nav>
+    </div>
+  </footer>
+</div>
+<script src="/assets/signin.js?v=20261208b" defer></script>
+</body>
+</html>
