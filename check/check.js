@@ -491,11 +491,94 @@
       "@media (max-width:700px){.ml-fix{font-size:12px;padding:6px 10px}.ml-it,.ml-rh,.ml-nc,.ml-un{padding-left:14px;padding-right:14px}.ml-em{flex-basis:100%}.ml-btns .ml-sec,.ml-btns .ml-pri{width:100%;box-sizing:border-box}.ml-btns .ml-or{width:100%;text-align:center}}";
     document.head.appendChild(css);
   })();
+
+  // ---- Depois da nota: telemóvel → email para abrir no computador (+ lembrete no dia seguinte); computador → instalar ----
+  var HO = {
+    en: { hoTitle: "Send the report to your computer", hoSub: "MerchLight is easier to install from a computer. We'll email you the problems and how to fix them, and tomorrow a reminder with the install button.", hoBtn: "Email me my report", hoNote: "Free · no card · unsubscribe in one click", hoDesk: "Already on your computer?", hoInst: "Install free →", hoSent: "Sent ✓ Check your email. Tomorrow at 10am we'll send you the install link for your computer.",
+      dkTitle: function (n) { return n === 1 ? "Fix this problem in the app" : "Fix the " + n + " problems in the app"; }, dkB: ["Your full report, already unlocked", "What to fix first and how, step by step", "Google, your ads and stock checked too"], dkCap: "How your report looks in the app" },
+    es: { hoTitle: "Envíate el informe al ordenador", hoSub: "Instalar MerchLight es más fácil desde el ordenador. Te mandamos los problemas y cómo arreglarlos, y mañana un recordatorio con el botón para instalar.", hoBtn: "Envíame mi informe", hoNote: "Gratis · sin tarjeta · baja con un clic", hoDesk: "¿Ya estás en el ordenador?", hoInst: "Instalar gratis →", hoSent: "Enviado ✓ Revisa tu email. Mañana a las 10h te mandamos el enlace para instalar desde el ordenador.",
+      dkTitle: function (n) { return n === 1 ? "Arregla este problema desde la app" : "Arregla los " + n + " problemas desde la app"; }, dkB: ["Tu informe completo, ya desbloqueado", "Qué arreglar primero y cómo, paso a paso", "Revisa también Google, tus anuncios y el stock"], dkCap: "Así se ve tu informe en la app" },
+    "pt-BR": { hoTitle: "Envie o relatório para o computador", hoSub: "Instalar a MerchLight é mais fácil no computador. Enviamos os problemas e como corrigir, e amanhã um lembrete com o botão para instalar.", hoBtn: "Me envie o relatório", hoNote: "Grátis · sem cartão · cancele com um clique", hoDesk: "Já está no computador?", hoInst: "Instalar grátis →", hoSent: "Enviado ✓ Veja seu email. Amanhã às 10h enviamos o link para instalar no computador.",
+      dkTitle: function (n) { return n === 1 ? "Corrija este problema no app" : "Corrija os " + n + " problemas no app"; }, dkB: ["Seu relatório completo, já desbloqueado", "O que corrigir primeiro e como, passo a passo", "Verifica também o Google, seus anúncios e o estoque"], dkCap: "Assim fica seu relatório no app" },
+    "pt-PT": { hoTitle: "Envia o relatório para o computador", hoSub: "Instalar a MerchLight é mais fácil no computador. Enviamos-te os problemas e como os corrigir, e amanhã um lembrete com o botão para instalar.", hoBtn: "Envia-me o relatório", hoNote: "Grátis · sem cartão · cancelas com um clique", hoDesk: "Já estás no computador?", hoInst: "Instalar grátis →", hoSent: "Enviado ✓ Vê o teu email. Amanhã às 10h enviamos-te o link para instalares no computador.",
+      dkTitle: function (n) { return n === 1 ? "Corrige este problema na app" : "Corrige os " + n + " problemas na app"; }, dkB: ["O teu relatório completo, já desbloqueado", "O que corrigir primeiro e como, passo a passo", "Verifica também o Google, os teus anúncios e o stock"], dkCap: "Assim fica o teu relatório na app" },
+    fr: { hoTitle: "Envoyez le rapport sur votre ordinateur", hoSub: "MerchLight s'installe plus facilement depuis un ordinateur. Nous vous envoyons les problèmes et comment les corriger, et demain un rappel avec le bouton d'installation.", hoBtn: "Envoyez-moi mon rapport", hoNote: "Gratuit · sans carte · désinscription en un clic", hoDesk: "Déjà sur votre ordinateur ?", hoInst: "Installer gratuitement →", hoSent: "Envoyé ✓ Consultez votre e-mail. Demain à 10 h, nous vous enverrons le lien pour installer depuis votre ordinateur.",
+      dkTitle: function (n) { return n === 1 ? "Corrigez ce problème dans l'app" : "Corrigez les " + n + " problèmes dans l'app"; }, dkB: ["Votre rapport complet, déjà débloqué", "Quoi corriger en premier et comment, étape par étape", "Vérifie aussi Google, vos publicités et le stock"], dkCap: "Votre rapport dans l'app" },
+    de: { hoTitle: "Schick dir den Bericht an den Computer", hoSub: "MerchLight installierst du am einfachsten am Computer. Wir schicken dir die Probleme und wie du sie behebst, und morgen eine Erinnerung mit dem Installieren-Button.", hoBtn: "Bericht an mich senden", hoNote: "Kostenlos · ohne Karte · mit einem Klick abmelden", hoDesk: "Schon am Computer?", hoInst: "Kostenlos installieren →", hoSent: "Gesendet ✓ Schau in deine E-Mails. Morgen um 10 Uhr schicken wir dir den Link zum Installieren am Computer.",
+      dkTitle: function (n) { return n === 1 ? "Behebe dieses Problem in der App" : "Behebe die " + n + " Probleme in der App"; }, dkB: ["Dein vollständiger Bericht, schon freigeschaltet", "Was du zuerst behebst und wie, Schritt für Schritt", "Prüft auch Google, deine Anzeigen und den Bestand"], dkCap: "So sieht dein Bericht in der App aus" },
+    sv: { hoTitle: "Skicka rapporten till datorn", hoSub: "MerchLight är enklast att installera från en dator. Vi mejlar dig problemen och hur du löser dem, och i morgon en påminnelse med installationsknappen.", hoBtn: "Mejla min rapport", hoNote: "Gratis · inget kort · avregistrera med ett klick", hoDesk: "Redan vid datorn?", hoInst: "Installera gratis →", hoSent: "Skickat ✓ Kolla din e-post. I morgon kl. 10 skickar vi länken för att installera från datorn.",
+      dkTitle: function (n) { return n === 1 ? "Lös det här problemet i appen" : "Lös de " + n + " problemen i appen"; }, dkB: ["Hela din rapport, redan upplåst", "Vad du ska lösa först och hur, steg för steg", "Kontrollerar även Google, dina annonser och lagret"], dkCap: "Så ser din rapport ut i appen" },
+    hi: { hoTitle: "रिपोर्ट अपने कंप्यूटर पर भेजें", hoSub: "MerchLight कंप्यूटर से इंस्टॉल करना आसान है। हम आपको समस्याएँ और उन्हें ठीक करने का तरीका भेजेंगे, और कल इंस्टॉल बटन के साथ एक रिमाइंडर।", hoBtn: "मेरी रिपोर्ट भेजें", hoNote: "मुफ़्त · कार्ड की ज़रूरत नहीं · एक क्लिक में अनसब्सक्राइब", hoDesk: "पहले से कंप्यूटर पर हैं?", hoInst: "मुफ़्त इंस्टॉल करें →", hoSent: "भेज दिया ✓ अपना ईमेल देखें। कल सुबह 10 बजे हम कंप्यूटर से इंस्टॉल करने का लिंक भेजेंगे।",
+      dkTitle: function (n) { return n === 1 ? "यह समस्या ऐप में ठीक करें" : n + " समस्याएँ ऐप में ठीक करें"; }, dkB: ["आपकी पूरी रिपोर्ट, पहले से अनलॉक", "पहले क्या ठीक करें और कैसे, कदम दर कदम", "Google, आपके विज्ञापन और स्टॉक भी जाँचता है"], dkCap: "ऐप में आपकी रिपोर्ट ऐसी दिखती है" },
+  }[LANG] || null;
+  (function () {
+    var css = document.createElement("style");
+    css.textContent =
+      ".ml-ho{position:relative;overflow:hidden;background:#fff;border:2px dashed #F5B83D;border-radius:22px;padding:20px 18px 18px;margin:0 0 14px;scroll-margin-top:20px}" +
+      ".ml-ho h3{font-family:var(--display);font-weight:900;font-size:20px;line-height:1.2;color:var(--night);margin:0 0 6px}.ml-ho p{margin:0 0 14px;font-size:14.5px;line-height:1.45;color:var(--muted)}" +
+      ".ml-ho form{display:grid;gap:10px}.ml-ho input{border:2px solid var(--line);border-radius:14px;padding:13px 14px;font-size:16px;font-family:var(--body);outline:0}.ml-ho input:focus{border-color:var(--indigo)}" +
+      ".ml-ho button{background:var(--indigo);color:#fff;border:0;border-radius:14px;padding:14px;font-size:16px;font-weight:900;font-family:var(--display);cursor:pointer}" +
+      ".ml-ho .ok{font-size:13px;color:#067647;font-weight:700;margin-top:10px}.ml-ho .dk{font-size:13.5px;color:var(--muted);margin-top:12px;text-align:center}.ml-ho .dk a{color:var(--indigo);font-weight:800;text-decoration:none}" +
+      ".ml-ho .done{font-size:15px;font-weight:800;color:#067647;line-height:1.4}" +
+      ".ml-dk{display:flex;gap:22px;align-items:center;background:#14213D;color:#fff;border-radius:22px;padding:24px 24px;margin:0 0 14px}" +
+      ".ml-dk>div{flex:1;min-width:0}.ml-dk h3{font-family:var(--display);font-weight:900;font-size:24px;line-height:1.2;margin:0 0 12px;color:#fff}" +
+      ".ml-dk ul{margin:0 0 18px;padding-left:18px;font-size:15px;line-height:1.7;color:#D9DEEF}" +
+      ".ml-dk .go{display:inline-block;background:#F5B83D;color:#14213D;font-family:var(--display);font-weight:900;font-size:17px;border-radius:12px;padding:14px 22px;text-decoration:none}" +
+      ".ml-dk small{display:block;margin-top:10px;font-size:13px;color:#AEB6D3}" +
+      ".ml-dk figure{flex:0 0 44%;margin:0;text-align:center}.ml-dk img{width:100%;border-radius:12px;display:block;box-shadow:0 10px 30px rgba(0,0,0,.35)}.ml-dk figcaption{font-size:12.5px;color:#AEB6D3;margin-top:8px}" +
+      "@media (max-width:900px){.ml-dk{flex-direction:column;align-items:stretch}.ml-dk figure{flex-basis:auto}}";
+    document.head.appendChild(css);
+  })();
+  function handoffBox(n) {
+    var box = el("div", "ml-ho"); box.id = "ml-ho";
+    if (emailed) {
+      box.appendChild(el("div", "done", HO.hoSent));
+    } else {
+      box.appendChild(el("h3", "", "📩 " + HO.hoTitle));
+      box.appendChild(el("p", "", HO.hoSub));
+      var f = el("form"); f.noValidate = true;
+      var inp = el("input"); inp.type = "email"; inp.autocomplete = "email"; inp.placeholder = "you@yourstore.com"; inp.required = true; inp.setAttribute("aria-label", "Email");
+      var b = el("button", "", HO.hoBtn); b.type = "submit";
+      f.appendChild(inp); f.appendChild(b); box.appendChild(f);
+      box.appendChild(el("div", "ok", "✓ " + HO.hoNote));
+      f.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var email = inp.value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { inp.focus(); b.textContent = TEXT.checkEmail; return; }
+        b.disabled = true; b.textContent = TEXT.sending;
+        var tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (x) {}
+        post({ intent: "email", id: lastId, email: email, lang: LANG, where: "desktop_handoff", tz: tz })
+          .then(function (res) {
+            if (res && res.ok) {
+              emailed = true;
+              track("generate_lead", { store: lastDomain, where: "desktop_handoff" }, "CompleteRegistration");
+              decorate(lastReport);
+            } else { b.disabled = false; b.textContent = (res && res.message) || TEXT.retry; }
+          })
+          .catch(function () { b.disabled = false; b.textContent = TEXT.retry; });
+      });
+    }
+    var dk = el("div", "dk"); dk.appendChild(document.createTextNode(HO.hoDesk + " "));
+    dk.appendChild(installLink("", "handoff_install", HO.hoInst)); box.appendChild(dk);
+    return box;
+  }
+  function desktopBox(n) {
+    var box = el("div", "ml-dk"); box.id = "ml-ho";
+    var left = el("div");
+    left.appendChild(el("h3", "", HO.dkTitle(n)));
+    var ul = el("ul"); HO.dkB.forEach(function (t) { ul.appendChild(el("li", "", t)); }); left.appendChild(ul);
+    left.appendChild(installLink("go", "desk_box", RP.inst));
+    left.appendChild(el("small", "", RP.note));
+    box.appendChild(left);
+    var fig = el("figure"); var img = el("img"); img.src = "/assets/screens/prio.webp"; img.alt = HO.dkCap; img.width = 720; img.height = 481; img.loading = "lazy";
+    fig.appendChild(img); fig.appendChild(el("figcaption", "", HO.dkCap)); box.appendChild(fig);
+    return box;
+  }
   var lastReport = null;
   function isPhone() { return window.matchMedia && window.matchMedia("(max-width: 700px)").matches; }
   function decorate(r) {
     lastReport = r;
-    ["ml-rep", "ml-ck-bar", "ml-ck-top"].forEach(function (id) { var old = $(id); if (old) old.parentNode.removeChild(old); });
+    ["ml-rep", "ml-ck-bar", "ml-ck-top", "ml-ho"].forEach(function (id) { var old = $(id); if (old) old.parentNode.removeChild(old); });
     // The old blocks stay in the page (the install link is read from .ck-cta) but are hidden.
     ["ck-fix-title", "ck-issues", "ck-locked", "ck-mail"].forEach(function (id) { if ($(id)) $(id).hidden = true; });
     var cta = document.querySelector("#ck-result .ck-cta"); if (cta) cta.style.display = "none";
@@ -546,6 +629,11 @@
     un.appendChild(el("div", emailed ? "ml-sent" : "ml-okl", emailed ? RP.sent : RP.note));
     rep.appendChild(un);
     document.querySelector("#ck-result .ck-score").insertAdjacentElement("afterend", rep);
+    var hoBox = HO ? (phone ? handoffBox(n) : desktopBox(n)) : null;
+    if (hoBox) {
+      document.querySelector("#ck-result .ck-score").insertAdjacentElement("afterend", hoBox);
+      if (phone) un.style.display = "none"; // no telemóvel o pedido de email passa a estar em cima
+    }
     f.addEventListener("submit", function (e) {
       e.preventDefault();
       var email = inp.value.trim();
@@ -564,7 +652,12 @@
     var sb = el("div", "ml-ckbar"); sb.id = "ml-ck-bar";
     sb.appendChild(el("span", "", RP.bar(unlocked, n)));
     var go2 = el("a", "", RP.barBtn); go2.href = "#ml-unlock";
-    go2.addEventListener("click", function (e) { e.preventDefault(); un.scrollIntoView({ behavior: "smooth", block: "start" }); setTimeout(function () { if (!emailed) inp.focus(); }, 500); });
+    go2.addEventListener("click", function (e) {
+      e.preventDefault();
+      var target = phone && hoBox ? hoBox : un;
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      setTimeout(function () { var i = target.querySelector("input"); if (!emailed && i) i.focus(); }, 500);
+    });
     sb.appendChild(go2);
     document.body.appendChild(sb);
     document.body.classList.add("ml-hasbar");
