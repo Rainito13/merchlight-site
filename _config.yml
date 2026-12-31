@@ -1,0 +1,5 @@
+# GitHub Pages (Jekyll): ficheiros do repositório que não fazem parte do site público.
+exclude:
+  - CLAUDE.md
+  - AGENTS.md
+  - README.md
